@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.逆向靶场PRO" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 关键属性：让状态栏透明 -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item> <!-- 浅色状态栏文字 -->
+        <item name="android:windowLightNavigationBar">true</item> <!-- 浅色导航栏文字 -->
+
+    </style>
+
+</resources>

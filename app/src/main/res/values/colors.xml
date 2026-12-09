@@ -1,0 +1,20 @@
+<resources>
+    <!-- 主色调 -->
+    <color name="md_primary">#6750A4</color>
+    <color name="md_onPrimary">#FFFFFF</color>
+    <color name="md_primaryContainer">#EADDFF</color>
+
+    <!-- 副色调 -->
+    <color name="md_secondary">#625B71</color>
+    <color name="md_onSecondary">#FFFFFF</color>
+    <color name="md_secondaryContainer">#E8DEF8</color>
+
+    <!-- 背景和表面色 -->
+    <color name="md_background">#FFFBFE</color>
+    <color name="md_surface">#FFFBFE</color>
+    <color name="md_onSurface">#1C1B1F</color>
+
+    <!-- 错误色 -->
+    <color name="md_error">#B3261E</color>
+    <color name="md_errorContainer">#F9DEDC</color>
+</resources>

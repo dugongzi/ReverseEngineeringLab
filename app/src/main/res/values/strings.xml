@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">逆向靶场PRO</string>
+    <string name="title_activity_main">逆向靶场PRO</string>
+    <string name="tab_text_1">练手</string>
+    <string name="tab_text_2">关于</string>
+
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="vip_end_time">会员到期时长:</string>
+    <string name="nologin">未登录</string>
+    <string name="no_vip">非会员</string>
+    <string name="null_">null</string>
+    <string name="vip_level">会员等级:</string>
+    <string name="free_user">普通用户</string>
+    <string name="vip_services">体验会员服务</string>
+    <string name="vip_hook_title">VipHook</string>
+    <string name="about">关于\n</string>
+    <string name="muxue">沐雪社区</string>
+    <string name="blbl">哔哩哔哩</string>
+    <string name="tiktok">抖音</string>
+    <string name="update">更新</string>
+    <string name="title_activity_update_hook">UpdateHookActivity</string>
+    <string name="version_text">当前版本:</string>
+    <string name="check_version">检测更新</string>
+    <string name="update_hook_title">UpdateHook</string>
+    <string name="screenshot_hook_title">ScreenshotHook</string>
+    <string name="screenshot_hook_tip">臭贝贝你没办法截屏吧哈哈哈</string>
+    <string name="vip_hook2_title">VipHook2</string>
+    <string name="vip2status">vip状态</string>
+    <string name="vip_hook2_tip">被加密过的数据</string>
+    <string name="encrypt_info">参数</string>
+    <string name="decrypt_test">解密测试</string>
+    <string name="aes_hook">AesHook</string>
+    <string name="hmac_test">Hmac测试</string>
+    <string name="md5sha_hook">Md5ShaHook</string>
+    <string name="md5_sha_test">测试</string>
+    <string name="md5_sha_test_text">摘要</string>
+    <string name="encrypt_test">加密测试</string>
+    <string name="capture_test">抓包测试</string>
+    <string name="get_vip_status">获取VIP状态</string>
+    <string name="vip_type">VIP类型</string>
+    <string name="contacts">获取通讯录</string>
+    <string name="contacts_value">信息</string>
+    <string name="getGps">获取定位</string>
+    <string name="open_map">打开地图</string>
+</resources>
