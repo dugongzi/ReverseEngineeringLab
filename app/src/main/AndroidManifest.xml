@@ -64,6 +64,16 @@
             android:name=".pages.fragment1.gpshook.GpsActivity"
             android:exported="false" />
         <activity
+            android:name=".pages.fragment1.devicecode.DeviceCodeActivity"
+            android:exported="false"
+            android:label="@string/title_device_code"
+            android:theme="@style/Theme.逆向靶场PRO.NoActionBar" />
+        <activity
+            android:name=".pages.fragment1.devicecode.CardKeyGeneratorActivity"
+            android:exported="false"
+            android:label="@string/title_card_key_generator"
+            android:theme="@style/Theme.逆向靶场PRO.NoActionBar" />
+        <activity
 
             android:name=".MainActivity"
             android:exported="true"

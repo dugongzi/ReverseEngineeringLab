@@ -1,6 +1,15 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+}
+
+val keystoreProperties = Properties().apply {
+    val propsFile = rootProject.file("local.properties")
+    if (propsFile.exists()) {
+        propsFile.inputStream().use { load(it) }
+    }
 }
 
 android {
@@ -11,10 +20,19 @@ android {
         applicationId = "com.wanfengyyds.muxue"
         minSdk = 24
         targetSdk = 35
-        versionCode = 8
-        versionName = "8"
+        versionCode = 9
+        versionName = "9"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        create("release") {
+            storeFile = rootProject.file(keystoreProperties.getProperty("keystore.file", "app/muxue.jks"))
+            storePassword = keystoreProperties.getProperty("keystore.password", "")
+            keyAlias = keystoreProperties.getProperty("keystore.alias", "muxue")
+            keyPassword = keystoreProperties.getProperty("keystore.keyPassword", "")
+        }
     }
 
     buildTypes {
@@ -24,6 +42,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {

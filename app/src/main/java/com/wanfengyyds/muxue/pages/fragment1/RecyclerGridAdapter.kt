@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.wanfengyyds.muxue.R
 import com.wanfengyyds.muxue.databinding.ActivityVipHook2Binding
 import com.wanfengyyds.muxue.pages.fragment1.contactsactivity.ContactsActivity
+import com.wanfengyyds.muxue.pages.fragment1.devicecode.DeviceCodeActivity
 import com.wanfengyyds.muxue.pages.fragment1.encrypthook.EncyptHook
 import com.wanfengyyds.muxue.pages.fragment1.gpshook.GpsActivity
 import com.wanfengyyds.muxue.pages.fragment1.hmachook.HmacHook
@@ -94,6 +95,11 @@ class RecyclerGridAdapter(private val items: List<String>, private val rootView:
 
                 "定位测试" -> {
                     val intent = Intent(rootView.context, GpsActivity::class.java)
+                    rootView.context.startActivity(intent)
+                }
+
+                "机器码识别功能测试" -> {
+                    val intent = Intent(rootView.context, DeviceCodeActivity::class.java)
                     rootView.context.startActivity(intent)
                 }
                 else -> {

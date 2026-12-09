@@ -14,7 +14,7 @@
     <string name="vip_services">体验会员服务</string>
     <string name="vip_hook_title">VipHook</string>
     <string name="about">关于\n</string>
-    <string name="muxue">沐雪社区</string>
+    <string name="muxue">沐雪AI</string>
     <string name="blbl">哔哩哔哩</string>
     <string name="tiktok">抖音</string>
     <string name="update">更新</string>
@@ -42,4 +42,23 @@
     <string name="contacts_value">信息</string>
     <string name="getGps">获取定位</string>
     <string name="open_map">打开地图</string>
+
+    <string name="title_device_code">机器码识别功能测试</string>
+    <string name="menu">菜单</string>
+    <string name="device_code_id_title">本机识别码</string>
+    <string name="redeem_vip_title">兑换VIP</string>
+    <string name="vip_code_hint">请输入兑换码</string>
+    <string name="redeem_action">兑换VIP</string>
+    <string name="vip_expire_placeholder">VIP到期日期：未兑换</string>
+
+    <string name="card_key_generator">卡密生成器</string>
+    <string name="title_card_key_generator">卡密生成器</string>
+    <string name="bound_device_title">绑定设备识别码</string>
+    <string name="bind_device_tip">兑换码仅可在本机识别码匹配的设备上兑换</string>
+    <string name="vip_days_title">VIP时长（天）</string>
+    <string name="vip_days_default">30</string>
+    <string name="generate_code">生成兑换码</string>
+    <string name="generated_code_title">生成的兑换码</string>
+    <string name="generated_code_placeholder">--</string>
+    <string name="copy_code">复制兑换码</string>
 </resources>

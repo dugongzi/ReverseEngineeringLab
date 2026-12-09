@@ -7,7 +7,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.viewpager.widget.ViewPager;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.tabs.TabLayout;
 import com.wanfengyyds.muxue.databinding.ActivityMainBinding;
 import com.wanfengyyds.muxue.ui.main.SectionsPagerAdapter;
@@ -35,15 +34,11 @@ public class MainActivity extends AppCompatActivity {
         ApkTools apkTools = new ApkTools(this);
         fab.setOnClickListener(view -> {
             try {
-                if (apkTools.isInstall("star.muxue.pro")) {
-                    apkTools.openApp("star.muxue.pro");
-                    apkTools.copyToClipboard("复制打开沐雪社区:标题:【JsXposed】JsXposed更新贴 mxid63716mxid");
+                if (apkTools.isInstall("com.jsxposed.x")) {
+                    apkTools.openApp("com.jsxposed.x");
                     return;
                 }
-                Snackbar.make(view, "前往沐雪社区下载JsXposed", Snackbar.LENGTH_LONG)
-                        .setAction("Action", null)
-                        .setAnchorView(R.id.fab).show();
-                apkTools.openUrl("https://www.muxue.pro");
+                apkTools.openUrl("https://jsxposed.org");
             } catch (Exception e) {
                 LogX.d(e);
             }

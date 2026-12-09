@@ -12,6 +12,7 @@ public class Features {
             "Md5ShaHook",
             "VipHook3",
             "通讯录测试",
-            "定位测试"
+            "定位测试",
+            "机器码识别功能测试"
     };
 }

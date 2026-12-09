@@ -27,7 +27,7 @@ public class ApkTools {
             context.getPackageManager().getPackageInfo(packageName, 0);
             return true;
         } catch (PackageManager.NameNotFoundException e) {
-            throw new RuntimeException(e);
+            return false;
         }
     }
 
