@@ -61,6 +61,10 @@
 
 签名凭证保存在本地 `local.properties`（已被 git 忽略，不会入库）；release 构建使用 `app/muxue.jks`（同样不入库）。
 
+## Release
+
+[点击查看 Release 与使用说明](https://www.yuque.com/ababa-haoqq/hake3e/ts43ti2b0a0n52cw?#)
+
 ## 相关站点
 
 | 站点 | 说明 |
