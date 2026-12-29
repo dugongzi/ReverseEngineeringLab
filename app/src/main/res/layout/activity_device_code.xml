@@ -1,16 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/NeoPaper"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="5dp">
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/neo_back"
+        android:tag="11"
+        style="@style/NeoSection"
+        android:layout_width="wrap_content"
+        android:minHeight="48dp"
+        android:gravity="center_vertical"
+        android:contentDescription="@string/neo_back"
+        android:text="@string/neo_level_12"
+        android:textSize="15sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:minHeight="?actionBarSize"
-        android:padding="@dimen/appbar_padding">
+        android:id="@+id/art_header"
+        style="@style/NeoHeader">
+
+        <ImageView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="8dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/sticker_chip" />
 
         <TextView
             android:layout_width="0dp"
@@ -23,7 +42,7 @@
             android:id="@+id/menu_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/card_border"
+            style="@style/NeoButton"
             android:clickable="true"
             android:focusable="true"
             android:paddingStart="14dp"
@@ -46,11 +65,13 @@
             android:orientation="vertical"
             android:padding="5dp">
 
+            <include layout="@layout/training_controls" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="3dp"
-                android:background="@drawable/card_border"
+                style="@style/NeoCard"
                 android:orientation="vertical"
                 android:padding="12dp">
 
@@ -75,7 +96,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="3dp"
-                android:background="@drawable/card_border"
+                style="@style/NeoCard"
                 android:orientation="vertical"
                 android:padding="12dp">
 
@@ -91,7 +112,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/card_border"
+                    style="@style/NeoCard"
                     android:hint="@string/vip_code_hint"
                     android:inputType="text"
                     android:padding="12dp"
@@ -103,7 +124,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:layout_marginTop="10dp"
-                    android:background="@drawable/card_border"
+                    style="@style/NeoButton"
                     android:gravity="center"
                     android:text="@string/redeem_action"
                     android:textStyle="bold" />

@@ -3,13 +3,13 @@ package com.wanfengyyds.muxue.pages.fragment1.viphook2;
 import android.os.Bundle;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.wanfengyyds.muxue.ui.NeoActivity;
 
 import com.wanfengyyds.muxue.databinding.ActivityVipHook2Binding;
 
 import org.json.JSONException;
 
-public class VipHook2Activity extends AppCompatActivity {
+public class VipHook2Activity extends NeoActivity {
 
     private ActivityVipHook2Binding binding; // 使用专属 Binding
 

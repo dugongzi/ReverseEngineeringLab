@@ -4,13 +4,13 @@ import android.os.Bundle;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.wanfengyyds.muxue.ui.NeoActivity;
 
 import com.wanfengyyds.muxue.databinding.ActivityNopcapBinding;
 import com.wanfengyyds.muxue.utils.ClickAnimate;
 import com.wanfengyyds.muxue.utils.HttpService;
 
-public class NoPCap extends AppCompatActivity {
+public class NoPCap extends NeoActivity {
 
     private ActivityNopcapBinding binding; // 使用专属 Binding
 

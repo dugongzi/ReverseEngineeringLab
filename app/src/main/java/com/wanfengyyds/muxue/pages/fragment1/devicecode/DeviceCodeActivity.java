@@ -4,7 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.wanfengyyds.muxue.ui.NeoActivity;
 import androidx.appcompat.widget.PopupMenu;
 
 import com.wanfengyyds.muxue.R;
@@ -12,7 +12,7 @@ import com.wanfengyyds.muxue.databinding.ActivityDeviceCodeBinding;
 import com.wanfengyyds.muxue.utils.ClickAnimate;
 import com.wanfengyyds.muxue.utils.DeviceCodeUtils;
 
-public class DeviceCodeActivity extends AppCompatActivity {
+public class DeviceCodeActivity extends NeoActivity {
     private ActivityDeviceCodeBinding binding;
     private String deviceCode;
 

@@ -13,7 +13,7 @@ import android.provider.Settings;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
+import com.wanfengyyds.muxue.ui.NeoActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
@@ -29,7 +29,7 @@ import com.wanfengyyds.muxue.utils.LogX;
 
 import java.util.Locale;
 
-public class GpsActivity extends AppCompatActivity {
+public class GpsActivity extends NeoActivity {
     private ActivityGpsHookBinding binding;
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 1001;
     private static final int LOCATION_REQUEST_INTERVAL = 10000; // 10秒

@@ -6,7 +6,7 @@ import android.util.Base64;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.wanfengyyds.muxue.ui.NeoActivity;
 
 import com.wanfengyyds.muxue.databinding.ActivityMd5shaHookBinding;
 import com.wanfengyyds.muxue.utils.LogX;
@@ -14,7 +14,7 @@ import com.wanfengyyds.muxue.utils.LogX;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 
-public class Md5ShaHook extends AppCompatActivity {
+public class Md5ShaHook extends NeoActivity {
     private ActivityMd5shaHookBinding binding;
     private static final String TEST_DATA = "Hello, Digest!";
 

@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.util.Base64;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.wanfengyyds.muxue.ui.NeoActivity;
 
 import com.wanfengyyds.muxue.databinding.ActivityHmacHookBinding;
 import com.wanfengyyds.muxue.utils.LogX;
@@ -15,7 +15,7 @@ import java.nio.charset.StandardCharsets;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
-public class HmacHook extends AppCompatActivity {
+public class HmacHook extends NeoActivity {
     private ActivityHmacHookBinding binding;
 
     // 测试用的密钥和原始数据

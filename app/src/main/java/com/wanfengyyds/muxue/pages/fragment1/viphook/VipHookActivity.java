@@ -8,14 +8,14 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.wanfengyyds.muxue.ui.NeoActivity;
 
 import com.wanfengyyds.muxue.R;
 import com.wanfengyyds.muxue.databinding.ActivityVipHookBinding;
 import com.wanfengyyds.muxue.utils.ClickAnimate;
 
 
-public class VipHookActivity extends AppCompatActivity {
+public class VipHookActivity extends NeoActivity {
 
     private ActivityVipHookBinding binding; // 使用专属 Binding
 

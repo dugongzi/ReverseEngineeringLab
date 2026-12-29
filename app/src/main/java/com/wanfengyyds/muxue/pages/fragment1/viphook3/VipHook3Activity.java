@@ -10,7 +10,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.wanfengyyds.muxue.ui.NeoActivity;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
@@ -26,7 +26,7 @@ import com.wanfengyyds.muxue.utils.LogX;
 import org.json.JSONObject;
 
 
-public class VipHook3Activity extends AppCompatActivity {
+public class VipHook3Activity extends NeoActivity {
 
     private ActivityVipHook3Binding binding; // 使用专属 Binding
 

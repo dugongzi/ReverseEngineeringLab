@@ -6,7 +6,7 @@ import android.os.Bundle;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.wanfengyyds.muxue.ui.NeoActivity;
 
 import com.wanfengyyds.muxue.databinding.ActivityEncryptHookBinding;
 
@@ -17,7 +17,7 @@ import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
-public class EncyptHook extends AppCompatActivity {
+public class EncyptHook extends NeoActivity {
     private ActivityEncryptHookBinding binding;
 
     @SuppressLint("SetTextI18n")

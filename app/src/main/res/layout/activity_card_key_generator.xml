@@ -1,18 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/NeoPaper"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="5dp">
+    android:padding="16dp">
 
     <TextView
+        android:id="@+id/neo_back"
+        style="@style/NeoSection"
         android:layout_width="wrap_content"
+        android:minHeight="48dp"
+        android:gravity="center_vertical"
+        android:contentDescription="@string/neo_back"
+        android:text="@string/neo_level_13"
+        android:textSize="15sp" />
+
+    <TextView
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:minHeight="?actionBarSize"
-        android:padding="@dimen/appbar_padding"
-        android:text="@string/title_card_key_generator"
-        android:textAppearance="@style/TextAppearance.Widget.AppCompat.Toolbar.Title" />
+        style="@style/NeoHeader"
+        android:text="@string/title_card_key_generator" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -30,7 +39,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="3dp"
-                android:background="@drawable/card_border"
+                style="@style/NeoCard"
                 android:orientation="vertical"
                 android:padding="12dp">
 
@@ -62,7 +71,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="3dp"
-                android:background="@drawable/card_border"
+                style="@style/NeoCard"
                 android:orientation="vertical"
                 android:padding="12dp">
 
@@ -78,7 +87,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/card_border"
+                    style="@style/NeoCard"
                     android:inputType="number"
                     android:padding="12dp"
                     android:singleLine="true"
@@ -90,7 +99,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:layout_marginTop="10dp"
-                    android:background="@drawable/card_border"
+                    style="@style/NeoButton"
                     android:gravity="center"
                     android:text="@string/generate_code"
                     android:textStyle="bold" />
@@ -100,7 +109,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="3dp"
-                android:background="@drawable/card_border"
+                style="@style/NeoCard"
                 android:orientation="vertical"
                 android:padding="12dp">
 
@@ -125,7 +134,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:layout_marginTop="10dp"
-                    android:background="@drawable/card_border"
+                    style="@style/NeoButton"
                     android:gravity="center"
                     android:text="@string/copy_code"
                     android:textStyle="bold" />

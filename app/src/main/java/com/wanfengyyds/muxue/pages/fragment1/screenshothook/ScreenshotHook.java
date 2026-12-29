@@ -5,12 +5,12 @@ import android.os.Bundle;
 import android.view.WindowManager;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.wanfengyyds.muxue.ui.NeoActivity;
 
 import com.wanfengyyds.muxue.R;
 import com.wanfengyyds.muxue.databinding.ActivityScreenshotHookBinding;
 
-public class ScreenshotHook extends AppCompatActivity {
+public class ScreenshotHook extends NeoActivity {
     private ActivityScreenshotHookBinding binding;
 
     @Override

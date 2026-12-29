@@ -5,12 +5,12 @@ import android.os.Bundle;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.wanfengyyds.muxue.ui.NeoActivity;
 
 import com.wanfengyyds.muxue.databinding.ActivityUpdateHookBinding;
 import com.wanfengyyds.muxue.utils.ClickAnimate;
 
-public class UpdateHookActivity extends AppCompatActivity {
+public class UpdateHookActivity extends NeoActivity {
     private ActivityUpdateHookBinding binding;
 
     @SuppressLint("SetTextI18n")

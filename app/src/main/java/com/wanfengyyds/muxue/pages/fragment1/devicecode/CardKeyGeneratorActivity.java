@@ -6,14 +6,14 @@ import android.content.Context;
 import android.os.Bundle;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.wanfengyyds.muxue.ui.NeoActivity;
 
 import com.wanfengyyds.muxue.R;
 import com.wanfengyyds.muxue.databinding.ActivityCardKeyGeneratorBinding;
 import com.wanfengyyds.muxue.utils.ClickAnimate;
 import com.wanfengyyds.muxue.utils.DeviceCodeUtils;
 
-public class CardKeyGeneratorActivity extends AppCompatActivity {
+public class CardKeyGeneratorActivity extends NeoActivity {
     private ActivityCardKeyGeneratorBinding binding;
     private String deviceCode;
 
