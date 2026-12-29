@@ -20,7 +20,7 @@ android {
         applicationId = "com.wanfengyyds.muxue"
         minSdk = 24
         targetSdk = 35
-        versionCode = 11
+        versionCode = 10
         versionName = "10.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
