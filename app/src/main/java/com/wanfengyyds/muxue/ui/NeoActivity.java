@@ -6,6 +6,7 @@ import android.view.View;
 import com.wanfengyyds.muxue.catalog.Challenge;
 
 import com.wanfengyyds.muxue.R;
+import com.wanfengyyds.muxue.pages.fragment1.capture.CaptureOverlay;
 import com.wanfengyyds.muxue.ui.arena.TrainingViews;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -46,6 +47,7 @@ public abstract class NeoActivity extends AppCompatActivity {
             return insets;
         });
         super.setContentView(content);
+        new CaptureOverlay(this);
         View back = content.findViewById(R.id.neo_back);
         if (back != null) {
             Challenge item = Challenge.forActivity(getClass());
