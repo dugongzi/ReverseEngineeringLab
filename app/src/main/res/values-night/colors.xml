@@ -1,20 +1,21 @@
 <resources>
-    <color name="md_primary">#DDBAFF</color>
-    <color name="md_onPrimary">#402653</color>
-    <color name="md_primaryContainer">#48365E</color>
-    <color name="md_secondary">#99DCC7</color>
+    <color name="md_primary">#CDBAFF</color>
+    <color name="md_onPrimary">#352451</color>
+    <color name="md_primaryContainer">#463864</color>
+    <color name="md_secondary">#89DFCC</color>
     <color name="md_onSecondary">#123C34</color>
-    <color name="md_secondaryContainer">#254B43</color>
-    <color name="md_background">#201C26</color>
-    <color name="md_surface">#292431</color>
-    <color name="md_onSurface">#F8EFFD</color>
+    <color name="md_secondaryContainer">#204C49</color>
+    <color name="md_background">#141622</color>
+    <color name="md_surface">#222636</color>
+    <color name="md_onSurface">#F5F4FF</color>
     <color name="md_error">#FFB2BD</color>
-    <color name="md_errorContainer">#632F40</color>
+    <color name="md_errorContainer">#622F44</color>
     <color name="md_peach">#573B36</color>
-    <color name="md_sky">#2C4259</color>
-    <color name="neo_ink">#CBBFD8</color>
-    <color name="neo_accent">#274C5C</color>
-    <color name="neo_yellow">#594925</color>
-    <color name="neo_pink">#583546</color>
-    <color name="neo_dot">#473E52</color>
+    <color name="md_sky">#2B4365</color>
+    <color name="neo_ink">#727994</color>
+    <color name="neo_accent">#253F57</color>
+    <color name="neo_yellow">#5D4724</color>
+    <color name="neo_pink">#56344F</color>
+    <color name="neo_dot">#2C3042</color>
+    <color name="neo_shadow_color">#090A12</color>
 </resources>

@@ -17,4 +17,5 @@
     <color name="neo_yellow">#FFE270</color>
     <color name="neo_pink">#FFBAD5</color>
     <color name="neo_dot">#DDD5E4</color>
+    <color name="neo_shadow_color">@color/neo_ink</color>
 </resources>
