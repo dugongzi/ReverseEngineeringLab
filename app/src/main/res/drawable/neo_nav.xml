@@ -1,4 +1,10 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_selected="true" android:drawable="@drawable/neo_button" />
+    <item android:state_selected="true">
+        <shape>
+            <solid android:color="@color/neo_yellow" />
+            <stroke android:width="@dimen/neo_outline" android:color="@color/neo_ink" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
     <item android:drawable="@android:color/transparent" />
 </selector>

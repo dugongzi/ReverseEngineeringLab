@@ -2,6 +2,7 @@ package com.wanfengyyds.muxue;
 
 
 import android.os.Bundle;
+import android.widget.TextView;
 
 import com.wanfengyyds.muxue.ui.NeoActivity;
 import androidx.viewpager.widget.ViewPager;
@@ -28,7 +29,15 @@ public class MainActivity extends NeoActivity {
         viewPager.setAdapter(sectionsPagerAdapter);
         TabLayout tabs = binding.tabs;
         tabs.setupWithViewPager(viewPager);
-
+        int[] icons = {R.drawable.nav_home, R.drawable.nav_target, R.drawable.nav_profile};
+        for (int i = 0; i < icons.length; i++) {
+            TabLayout.Tab tab = tabs.getTabAt(i);
+            if (tab == null) continue;
+            TextView label = (TextView) getLayoutInflater().inflate(R.layout.neo_tab, tabs, false);
+            label.setText(tab.getText());
+            label.setCompoundDrawablesWithIntrinsicBounds(0, icons[i], 0, 0);
+            tab.setCustomView(label);
+        }
 
         ApkTools apkTools = new ApkTools(this);
         binding.fab.setOnClickListener(view -> {
