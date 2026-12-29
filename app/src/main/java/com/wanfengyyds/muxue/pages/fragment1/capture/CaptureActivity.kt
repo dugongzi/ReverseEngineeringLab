@@ -20,6 +20,7 @@ class CaptureActivity : NeoActivity() {
         super.onCreate(state)
         ui = ActivityCaptureBinding.inflate(layoutInflater)
         setContentView(ui.root)
+        CaptureOverlay(this)
         CaptureSession.state.observe(this) { state ->
             val running = state.starting || state.address != null
             ui.toggleServer.setText(if (running) R.string.capture_stop else R.string.capture_start)

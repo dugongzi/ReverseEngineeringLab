@@ -15,11 +15,17 @@ import com.wanfengyyds.muxue.pages.fragment1.viphook.VipHookActivity
 import com.wanfengyyds.muxue.pages.fragment1.viphook2.VipHook2Activity
 import com.wanfengyyds.muxue.pages.fragment1.viphook3.VipHook3Activity
 
+enum class RequestTarget(val label: Int, val fill: Int) {
+    LOCAL(R.string.target_local, R.color.md_secondaryContainer),
+    EXTERNAL(R.string.target_external, R.color.md_peach)
+}
+
 enum class Challenge(
     val title: String,
     val destination: Class<out Activity>,
     val icon: Int,
-    val color: Int
+    val color: Int,
+    val target: RequestTarget? = null
 ) {
     VIP("会员状态", VipHookActivity::class.java,
         R.drawable.sticker_crown, R.color.neo_pink),
@@ -30,7 +36,7 @@ enum class Challenge(
     VIP_ADVANCED("会员进阶", VipHook2Activity::class.java,
         R.drawable.sticker_gem, R.color.neo_pink),
     NETWORK("抓包检测", NoPCap::class.java,
-        R.drawable.sticker_wave, R.color.md_sky),
+        R.drawable.sticker_wave, R.color.md_sky, RequestTarget.EXTERNAL),
     AES("AES 加密", EncyptHook::class.java,
         R.drawable.sticker_lock, R.color.md_primaryContainer),
     HMAC("HMAC", HmacHook::class.java,
@@ -38,7 +44,7 @@ enum class Challenge(
     HASH("MD5 / SHA", Md5ShaHook::class.java,
         R.drawable.sticker_hash, R.color.md_primaryContainer),
     VIP_TYPE("会员类型", VipHook3Activity::class.java,
-        R.drawable.sticker_medal, R.color.neo_pink),
+        R.drawable.sticker_medal, R.color.neo_pink, RequestTarget.EXTERNAL),
     CONTACTS("通讯录", ContactsActivity::class.java,
         R.drawable.sticker_book, R.color.md_secondaryContainer),
     GPS("定位测试", GpsActivity::class.java,

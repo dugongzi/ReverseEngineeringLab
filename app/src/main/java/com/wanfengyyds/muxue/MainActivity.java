@@ -2,6 +2,7 @@ package com.wanfengyyds.muxue;
 
 
 import android.os.Bundle;
+import com.wanfengyyds.muxue.pages.fragment1.capture.CaptureSession;
 import android.widget.TextView;
 import com.wanfengyyds.muxue.update.UpdatePrompt;
 
@@ -17,6 +18,12 @@ import com.wanfengyyds.muxue.utils.LogX;
 public class MainActivity extends NeoActivity {
 
     private ActivityMainBinding binding;
+
+    @Override
+    protected void onDestroy() {
+        if (isTaskRoot() && isFinishing()) CaptureSession.INSTANCE.stop();
+        super.onDestroy();
+    }
 
 
     @Override

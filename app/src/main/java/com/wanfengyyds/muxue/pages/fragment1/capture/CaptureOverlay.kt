@@ -68,10 +68,6 @@ class CaptureOverlay(private val activity: AppCompatActivity) : DefaultLifecycle
         }
     }
 
-    override fun onDestroy(owner: LifecycleOwner) {
-        if (activity.isTaskRoot && activity.isFinishing) CaptureSession.stop()
-    }
-
     override fun onStop(owner: LifecycleOwner) {
         dialog?.dismiss()
     }
