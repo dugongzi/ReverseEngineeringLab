@@ -4,6 +4,7 @@ import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.view.View;
 import com.wanfengyyds.muxue.catalog.Challenge;
+import com.wanfengyyds.muxue.pages.fragment1.capture.CaptureSession;
 import com.wanfengyyds.muxue.catalog.RequestTarget;
 import com.wanfengyyds.muxue.pages.fragment1.capture.CaptureOverlay;
 
@@ -30,6 +31,7 @@ public abstract class NeoActivity extends AppCompatActivity {
         }
         AppCompatDelegate.setDefaultNightMode(mode);
         super.onCreate(state);
+        CaptureSession.INSTANCE.startOnce();
     }
 
     @Override
@@ -49,8 +51,8 @@ public abstract class NeoActivity extends AppCompatActivity {
         });
         super.setContentView(content);
         Challenge item = Challenge.forActivity(getClass());
-        if (item != null && item.getTarget() == RequestTarget.LOCAL) {
-            new CaptureOverlay(this);
+        if (item != null && item.getTarget() == RequestTarget.LOCAL && item.getRoute() != null) {
+            new CaptureOverlay(this, item.getRoute());
         }
         View back = content.findViewById(R.id.neo_back);
         if (back != null) {

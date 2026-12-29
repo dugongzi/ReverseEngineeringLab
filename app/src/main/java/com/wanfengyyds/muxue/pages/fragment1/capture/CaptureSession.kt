@@ -21,9 +21,11 @@ data class CaptureState(
     val failed: Boolean = false,
     val count: Int = 0,
     val records: List<Exchange> = emptyList(),
+    val route: DemoRoute = DemoRoute.PLAIN,
     val sending: Boolean = false,
     val response: String? = null,
-    val requestFailed: Boolean = false
+    val requestFailed: Boolean = false,
+    val cinemaMember: CinemaProfile? = null
 )
 
 // All mutations happen on the main thread. Never retain an Activity or write traffic to disk.
@@ -36,6 +38,19 @@ object CaptureSession {
         set(value) { mutable.value = value }
     private var server: LocalHttpServer? = null
 
+    private var initialized = false
+
+    fun startOnce() {
+        if (initialized) return
+        initialized = true
+        start()
+    }
+
+    fun endSession() {
+        initialized = false
+        stop()
+    }
+
     fun start() {
         if (server != null) return
         val instance = LocalHttpServer()
@@ -45,7 +60,9 @@ object CaptureSession {
             main.post { if (instance === server) action() }
         }
         instance.start(
-            ready = { address -> publish { current = CaptureState(address = address) } },
+            ready = { address -> publish {
+                current = CaptureState(address = address)
+            } },
             request = { record -> publish {
                 current = current.copy(count = current.count + 1,
                     records = listOf(record) + current.records.take(99))
@@ -57,15 +74,21 @@ object CaptureSession {
         )
     }
 
-    fun send() {
+    fun send(route: DemoRoute = DemoRoute.PLAIN) {
         val instance = server ?: return
         if (current.address == null || current.sending) return
-        current = current.copy(sending = true, response = null, requestFailed = false)
+        val cinema = route == DemoRoute.CINEMA
+        current = current.copy(route = route, sending = true, response = null, requestFailed = false,
+            cinemaMember = if (cinema) null else current.cinemaMember)
         thread(name = "local-demo-client") {
-            val result = try { instance.requestDemo() } catch (_: IOException) { null }
+            val result = try { instance.requestDemo(route) } catch (_: IOException) { null }
+            val member = if (cinema && result != null) {
+                runCatching { instance.readMembership(result) }.getOrNull()
+            } else null
             main.post {
                 if (server === instance) current = current.copy(
-                    sending = false, response = result, requestFailed = result == null)
+                    sending = false, response = result, requestFailed = result == null || (cinema && member == null),
+                    cinemaMember = if (cinema) member else current.cinemaMember)
             }
         }
     }

@@ -3,7 +3,7 @@
     <string name="target_local">本地</string>
     <string name="topic_guide_button">说明</string>
     <string name="capture_guide_title">抓包专题说明</string>
-    <string name="capture_guide"><b>训练关卡</b>\n外部　请求发往远程服务器，需要联网。\n本地　请求发往本机测试服务。\n\n当前「抓包检测」和「会员类型」均为外部关卡。\n\n<b>专题工具</b>\n「本地 HTTP 服务」用于独立测试，不计入关卡进度。\n\n<b>内置抓包工具</b>\n启动服务后，可在「本地 HTTP 服务」和标有「本地」的训练关卡中使用。点击悬浮球查看本地服务处理的请求与响应，外部关卡的流量不会出现在这里。\n\n切换到其他页面时工具隐藏，服务继续运行。返回可查看最近 100 条记录，停止服务后记录清空。</string>
+    <string name="capture_guide"><b>训练关卡</b>\n外部　请求发往远程服务器，需要联网。\n本地　请求发往本机测试服务。\n\n「AES 加密响应」和实战篇「获取会员权益」使用本地服务。「抓包检测」和「会员类型」访问外部服务器。\n\n<b>专题工具</b>\n本地 HTTP 服务默认随应用启动，可在专题工具中停止或重新启动。工具不计入关卡进度。\n\n<b>内置抓包工具</b>\n启动服务后，可在「本地 HTTP 服务」和标有「本地」的训练关卡中使用。点击悬浮球查看本地服务处理的请求与响应，外部关卡的流量不会出现在这里。\n\n切换到其他页面时工具隐藏，服务继续运行。返回可查看最近 100 条记录，停止服务后记录清空。</string>
     <string name="topic_guide_close">知道了</string>
     <style name="TargetBadge">
         <item name="android:layout_width">wrap_content</item>
@@ -18,7 +18,7 @@
         <item name="android:textColor">@color/md_onSurface</item>
     </style>
     <string name="capture_local">本地 HTTP 服务</string>
-    <string name="capture_help">启动服务后，内置抓包工具可用于本地测试和标有「本地」的训练关卡。切换到外部关卡时自动隐藏。</string>
+    <string name="capture_help">服务默认随应用启动。内置抓包工具可用于本地测试和标有「本地」的训练关卡。切换到外部关卡时自动隐藏。</string>
     <string name="capture_start">启动服务</string>
     <string name="capture_stop">停止服务</string>
     <string name="capture_idle">服务未启动</string>
@@ -56,4 +56,11 @@
         <item name="android:layout_weight">1</item>
         <item name="android:background">@drawable/neo_nav</item>
     </style>
+    <string name="aes_response_title">AES 加密响应</string>
+    <string name="aes_response_hint">连续请求两次，观察相同内容在不同随机 IV 下的密文。点击悬浮球查看每次响应。</string>
+    <string name="aes_requires_service">请先在「抓包专题 → 专题工具 → 本地 HTTP 服务」中启动服务，再返回本关。</string>
+    <string name="aes_response_send">请求 AES 密文</string>
+    <string name="aes_response_empty">等待请求</string>
+    <string name="aes_response_label">HTTP 响应</string>
+    <string name="aes_response_format">AES-256-GCM · Base64\niv 为随机初始向量，ciphertext 包含密文和认证标签。仅加密业务内容，HTTP 响应头仍可见。</string>
 </resources>

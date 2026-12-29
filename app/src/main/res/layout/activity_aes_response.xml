@@ -1,0 +1,74 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/NeoPaper"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/neo_back"
+        style="@style/ProfileRow"
+        android:text="@string/arena_back" />
+
+    <TextView
+        android:id="@+id/title"
+        style="@style/NeoHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:text="@string/aes_response_title" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <include layout="@layout/training_controls" />
+
+            <TextView
+                style="@style/NeoPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/aes_response_hint" />
+
+            <TextView
+                android:id="@+id/endpoint"
+                style="@style/ProfileRow"
+                android:saveEnabled="false"
+                android:textIsSelectable="true" />
+
+            <TextView
+                android:id="@+id/request"
+                style="@style/CaptureButton"
+                android:text="@string/aes_response_send"
+                android:visibility="gone" />
+
+            <TextView
+                style="@style/NeoSection"
+                android:layout_width="match_parent"
+                android:layout_marginTop="18dp"
+                android:text="@string/aes_response_label" />
+
+            <TextView
+                android:id="@+id/result"
+                style="@style/NeoPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="monospace"
+                android:saveEnabled="false"
+                android:textIsSelectable="true"
+                android:textColor="@color/md_onSurface" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="10dp"
+                android:text="@string/aes_response_format" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -25,7 +25,7 @@ import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-class CaptureOverlay(private val activity: AppCompatActivity) : DefaultLifecycleObserver {
+class CaptureOverlay(private val activity: AppCompatActivity, private val route: DemoRoute = DemoRoute.PLAIN) : DefaultLifecycleObserver {
     companion object {
         private var right = true
         private var heightFraction = 0.62f
@@ -143,7 +143,9 @@ class CaptureOverlay(private val activity: AppCompatActivity) : DefaultLifecycle
             ui.sendDemo.isEnabled = !state.sending
             ui.sendDemo.text = when {
                 state.sending -> "发送中…"
-                state.requestFailed -> "失败，点击重试"
+                state.requestFailed && state.route == route -> "失败，点击重试"
+                route == DemoRoute.CINEMA -> "刷新会员权益"
+                route == DemoRoute.AES -> "请求 AES 密文"
                 else -> "发送本地请求"
             }
             val item = selected
@@ -189,8 +191,7 @@ class CaptureOverlay(private val activity: AppCompatActivity) : DefaultLifecycle
         ui.backToList.setOnClickListener { selected = null; refresh() }
         ui.clearRecords.setOnClickListener { selected = null; CaptureSession.clear() }
         ui.minimize.setOnClickListener { panel.dismiss() }
-        ui.stopService.setOnClickListener { CaptureSession.stop() }
-        ui.sendDemo.setOnClickListener { selected = null; filter = 0; CaptureSession.send() }
+        ui.sendDemo.setOnClickListener { selected = null; filter = 0; CaptureSession.send(route) }
         redraw = ::render
         refresh()
         panel.show()

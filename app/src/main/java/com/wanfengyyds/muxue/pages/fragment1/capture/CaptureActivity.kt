@@ -32,6 +32,7 @@ class CaptureActivity : NeoActivity() {
             ui.serverTools.visibility = if (state.address == null) View.GONE else View.VISIBLE
             ui.sendLocal.isEnabled = !state.sending
             ui.localResponse.text = when {
+                state.route != DemoRoute.PLAIN -> ""
                 state.sending -> getString(R.string.capture_sending)
                 state.requestFailed -> getString(R.string.capture_request_failed)
                 else -> state.response.orEmpty()

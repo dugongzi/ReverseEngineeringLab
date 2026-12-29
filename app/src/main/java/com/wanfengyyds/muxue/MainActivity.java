@@ -21,7 +21,7 @@ public class MainActivity extends NeoActivity {
 
     @Override
     protected void onDestroy() {
-        if (isTaskRoot() && isFinishing()) CaptureSession.INSTANCE.stop();
+        if (isTaskRoot() && isFinishing()) CaptureSession.INSTANCE.endSession();
         super.onDestroy();
     }
 

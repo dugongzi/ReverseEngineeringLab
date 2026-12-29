@@ -102,10 +102,6 @@
             android:minHeight="48dp"
             android:gravity="center"
             android:text="发送本地请求" />
-        <TextView
-            android:id="@+id/stop_service"
-            style="@style/PanelAction"
-            android:textColor="@color/md_error"
-            android:text="@string/capture_stop" />
+
     </LinearLayout>
 </LinearLayout>
