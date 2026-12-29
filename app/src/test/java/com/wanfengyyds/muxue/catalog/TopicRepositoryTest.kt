@@ -22,6 +22,10 @@ class TopicRepositoryTest {
         val network = topics.single { it.id == "network" }
         assertTrue(network.showTargets && network.guide != null)
         assertTrue(network.challenges.all { it.target != null })
+        assertTrue(network.challenges.contains(Challenge.CINEMA))
+        assertEquals(RequestTarget.LOCAL, Challenge.CINEMA.target)
+        assertEquals(RequestTarget.LOCAL, Challenge.AES_RESPONSE.target)
+        assertTrue(network.challenges.contains(Challenge.AES_RESPONSE))
         assertEquals(RequestTarget.EXTERNAL, Challenge.NETWORK.target)
         assertEquals(RequestTarget.EXTERNAL, Challenge.VIP_TYPE.target)
         assertTrue(network.tools.none { tool -> network.challenges.any { it.destination == tool.destination } })
