@@ -1,6 +1,7 @@
 package com.wanfengyyds.muxue.pages.about;
 
 import android.os.Bundle;
+import com.wanfengyyds.muxue.update.UpdatePrompt;
 import androidx.appcompat.app.AppCompatDelegate;
 import android.content.res.Configuration;
 import com.wanfengyyds.muxue.ui.arena.TrainingViews;
@@ -67,7 +68,7 @@ public class Fragment2 extends Fragment {
 
         binding.update.setOnClickListener(v -> {
             new ClickAnimate(v);
-            apkTools.openUrl("https://jsxposed.org");
+            UpdatePrompt.check(requireActivity());
         });
     }
 

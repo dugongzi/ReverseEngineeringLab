@@ -3,6 +3,7 @@ package com.wanfengyyds.muxue;
 
 import android.os.Bundle;
 import android.widget.TextView;
+import com.wanfengyyds.muxue.update.UpdatePrompt;
 
 import com.wanfengyyds.muxue.ui.NeoActivity;
 import androidx.viewpager.widget.ViewPager;
@@ -24,6 +25,7 @@ public class MainActivity extends NeoActivity {
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        new UpdatePrompt(this);
         SectionsPagerAdapter sectionsPagerAdapter = new SectionsPagerAdapter(this, getSupportFragmentManager());
         ViewPager viewPager = binding.viewPager;
         viewPager.setAdapter(sectionsPagerAdapter);
