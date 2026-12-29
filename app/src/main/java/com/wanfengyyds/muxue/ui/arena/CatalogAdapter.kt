@@ -1,6 +1,9 @@
 package com.wanfengyyds.muxue.ui.arena
 
 import android.content.Intent
+import android.graphics.drawable.GradientDrawable
+import androidx.core.view.isVisible
+import com.wanfengyyds.muxue.catalog.RequestTarget
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -21,7 +24,7 @@ sealed class Row(val layout: Int) {
     class Overview(val last: Challenge?, val browse: () -> Unit) : Row(R.layout.neo_home)
     class Heading(val label: String) : Row(R.layout.item_section)
     class Collection(val topic: Topic, val detail: Boolean = false) : Row(R.layout.item_topic)
-    class Exercise(val item: Challenge) : Row(R.layout.item_grid)
+    class Exercise(val item: Challenge, val showTarget: Boolean = false) : Row(R.layout.item_grid)
     class Tool(val tool: TopicTool) : Row(R.layout.item_tool)
 }
 
@@ -50,6 +53,15 @@ class CatalogAdapter(list: RecyclerView) : RecyclerView.Adapter<CatalogAdapter.H
     override fun getItemViewType(position: Int) = rows[position].layout
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
         Holder(LayoutInflater.from(parent.context).inflate(viewType, parent, false))
+
+    private fun View.bindTarget(target: RequestTarget?) {
+        val tag = findViewById<TextView>(R.id.target_badge)
+        tag.isVisible = target != null
+        if (target != null) {
+            tag.setText(target.label)
+            (tag.background.mutate() as GradientDrawable).setColor(context.getColor(target.fill))
+        }
+    }
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val view = holder.itemView
@@ -90,9 +102,10 @@ class CatalogAdapter(list: RecyclerView) : RecyclerView.Adapter<CatalogAdapter.H
                 }
             }
             is Row.Exercise -> {
+                view.bindTarget(if (row.showTarget) row.item.target else null)
                 val item = row.item
                 val state = if (training.done(item)) "✓ 已完成" else "未完成"
-                (view as NeoTile).bind(item, state + if (training.favorite(item)) "   ★" else "")
+                view.findViewById<NeoTile>(R.id.item_text).bind(item, state + if (training.favorite(item)) "   ★" else "")
                 view.setOnClickListener {
                     ClickAnimate(it)
                     context.startActivity(Intent(context, item.destination))

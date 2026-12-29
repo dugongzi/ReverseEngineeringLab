@@ -18,6 +18,15 @@ class TopicRepositoryTest {
         topics.flatMap { it.tools }.forEach { assertTrue(Challenge.forActivity(it.destination) == null) }
     }
 
+    @Test fun networkTopicLabelsOnlyChallenges() {
+        val network = topics.single { it.id == "network" }
+        assertTrue(network.showTargets && network.guide != null)
+        assertTrue(network.challenges.all { it.target != null })
+        assertEquals(RequestTarget.EXTERNAL, Challenge.NETWORK.target)
+        assertEquals(RequestTarget.EXTERNAL, Challenge.VIP_TYPE.target)
+        assertTrue(network.tools.none { tool -> network.challenges.any { it.destination == tool.destination } })
+    }
+
     @Test fun sharedChallengeHasOneIdentity() {
         val memberships = TopicRepository.topicsFor(Challenge.VIP_TYPE)
         assertEquals(setOf("member", "network"), memberships.map { it.id }.toSet())

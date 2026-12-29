@@ -1,5 +1,21 @@
-<?xml version="1.0" encoding="utf-8"?>
-<com.wanfengyyds.muxue.ui.NeoTile xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/NeoTile"
-    android:id="@+id/item_text"
-    android:layout_width="match_parent" />
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="5dp"
+    android:stateListAnimator="@animator/neo_press">
+
+    <com.wanfengyyds.muxue.ui.NeoTile
+        android:id="@+id/item_text"
+        style="@style/NeoTile"
+        android:layout_width="match_parent"
+        android:layout_margin="0dp"
+        android:stateListAnimator="@null" />
+
+    <TextView
+        android:id="@+id/target_badge"
+        style="@style/TargetBadge"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="14dp"
+        android:visibility="gone" />
+</FrameLayout>

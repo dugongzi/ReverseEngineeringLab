@@ -1,6 +1,24 @@
 <resources>
+    <string name="target_external">外部</string>
+    <string name="target_local">本地</string>
+    <string name="topic_guide_button">说明</string>
+    <string name="capture_guide_title">抓包专题说明</string>
+    <string name="capture_guide"><b>训练关卡</b>\n外部　请求发往远程服务器，需要联网。\n本地　请求发往本机测试服务。\n\n当前「抓包检测」和「会员类型」均为外部关卡。\n\n<b>专题工具</b>\n「本地 HTTP 服务」用于独立测试，不计入关卡进度。\n\n<b>内置抓包工具</b>\n启动服务后，可在「本地 HTTP 服务」和标有「本地」的训练关卡中使用。点击悬浮球查看本地服务处理的请求与响应，外部关卡的流量不会出现在这里。\n\n切换到其他页面时工具隐藏，服务继续运行。返回可查看最近 100 条记录，停止服务后记录清空。</string>
+    <string name="topic_guide_close">知道了</string>
+    <style name="TargetBadge">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/target_badge</item>
+        <item name="android:paddingLeft">8dp</item>
+        <item name="android:paddingRight">8dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/md_onSurface</item>
+    </style>
     <string name="capture_local">本地 HTTP 服务</string>
-    <string name="capture_help">服务仅在本机运行。离开此页后可通过应用内悬浮球查看记录或停止服务。仅显示本地服务流量。</string>
+    <string name="capture_help">启动服务后，内置抓包工具可用于本地测试和标有「本地」的训练关卡。切换到外部关卡时自动隐藏。</string>
     <string name="capture_start">启动服务</string>
     <string name="capture_stop">停止服务</string>
     <string name="capture_idle">服务未启动</string>

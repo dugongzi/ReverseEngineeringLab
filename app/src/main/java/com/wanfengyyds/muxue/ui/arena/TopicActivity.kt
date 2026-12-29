@@ -3,6 +3,7 @@ package com.wanfengyyds.muxue.ui.arena
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import com.wanfengyyds.muxue.catalog.Topic
 import com.wanfengyyds.muxue.catalog.TopicRepository
 import com.wanfengyyds.muxue.databinding.ActivityTopicBinding
@@ -26,12 +27,20 @@ class TopicActivity : NeoActivity() {
         val ui = ActivityTopicBinding.inflate(layoutInflater)
         setContentView(ui.root)
         val rows = mutableListOf<Row>(Row.Collection(topic, detail = true))
+        topic.guide?.let { guide ->
+            ui.topicGuide.visibility = View.VISIBLE
+            ui.topicGuide.setOnClickListener {
+                if (supportFragmentManager.findFragmentByTag("topic-guide") == null) {
+                    TopicGuideDialog.create(guide, topic.icon).show(supportFragmentManager, "topic-guide")
+                }
+            }
+        }
         if (topic.tools.isNotEmpty()) {
             rows.add(Row.Heading("专题工具"))
             topic.tools.forEach { rows.add(Row.Tool(it)) }
         }
         rows.add(Row.Heading("训练关卡"))
-        topic.challenges.forEach { rows.add(Row.Exercise(it)) }
+        topic.challenges.forEach { rows.add(Row.Exercise(it, showTarget = topic.showTargets)) }
         adapter = CatalogAdapter(ui.topicList).also { it.display(rows) }
     }
 

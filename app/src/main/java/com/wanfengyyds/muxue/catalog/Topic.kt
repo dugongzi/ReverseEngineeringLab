@@ -13,7 +13,9 @@ data class Topic(
     val icon: Int,
     val color: Int,
     val challenges: List<Challenge>,
-    val tools: List<TopicTool> = emptyList()
+    val tools: List<TopicTool> = emptyList(),
+    val showTargets: Boolean = false,
+    val guide: Int? = null
 )
 
 object TopicRepository {
@@ -22,7 +24,8 @@ object TopicRepository {
             listOf(Challenge.VIP, Challenge.VIP_ADVANCED, Challenge.VIP_TYPE)),
         Topic("network", "抓包专题", "网络请求与响应", R.drawable.sticker_wave, R.color.md_sky,
             listOf(Challenge.NETWORK, Challenge.VIP_TYPE),
-            listOf(TopicTool("本地 HTTP 服务", R.drawable.sticker_wave, CaptureActivity::class.java))),
+            listOf(TopicTool("本地 HTTP 服务", R.drawable.sticker_wave, CaptureActivity::class.java)),
+            showTargets = true, guide = R.string.capture_guide),
         Topic("crypto", "加密专题", "加密、消息认证与摘要", R.drawable.sticker_lock, R.color.md_primaryContainer,
             listOf(Challenge.AES, Challenge.HMAC, Challenge.HASH)),
         Topic("system", "系统专题", "截屏与版本更新", R.drawable.sticker_update, R.color.md_peach,
