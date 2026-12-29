@@ -1,0 +1,112 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/NeoPaper"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/neo_back"
+            style="@style/ProfileRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/arena_back" />
+        <TextView
+            android:id="@+id/capture_title"
+            style="@style/NeoHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/capture_local"
+            android:drawableEnd="@drawable/sticker_wave" android:gravity="center_vertical" />
+
+        <LinearLayout
+            style="@style/NeoPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical">
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/capture_help" />
+            <TextView
+                android:id="@+id/server_address"
+                style="@style/ProfileRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/capture_idle"
+                android:saveEnabled="false"
+                android:textIsSelectable="true" />
+            <TextView
+                android:id="@+id/toggle_server"
+                style="@style/CaptureButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/capture_start" />
+            <LinearLayout
+                android:id="@+id/server_tools"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/send_local"
+                    style="@style/CaptureButton"
+                    android:text="@string/capture_send" />
+
+                <TextView
+                    android:id="@+id/local_response"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:textIsSelectable="true"
+                    android:saveEnabled="false"
+                    android:textColor="@color/md_onSurface" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:id="@+id/copy"
+                        style="@style/CaptureButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/capture_copy"
+                        android:layout_weight="1" />
+                    <TextView
+                        android:id="@+id/browser"
+                        style="@style/CaptureButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/capture_browser"
+                        android:layout_weight="1" />
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/request_count"
+                    style="@style/ProfileRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <TextView
+                    android:id="@+id/request_log"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/md_secondary" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/capture_note" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

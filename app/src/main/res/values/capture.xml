@@ -1,0 +1,25 @@
+<resources>
+    <string name="capture_local">本地 HTTP 服务</string>
+    <string name="capture_help">仅限本机访问。可切换到浏览器测试，退出工具或旋转屏幕后服务停止。</string>
+    <string name="capture_start">启动服务</string>
+    <string name="capture_stop">停止服务</string>
+    <string name="capture_idle">服务未启动</string>
+    <string name="capture_wait">正在启动…</string>
+    <string name="capture_failed">服务启动或运行失败，请重试</string>
+    <string name="capture_copied">地址已复制</string>
+    <string name="capture_copy">复制地址</string>
+    <string name="capture_browser">浏览器测试</string>
+    <string name="capture_no_browser">无法打开浏览器，请复制地址手动访问</string>
+    <string name="capture_count">本次请求 %1$d 次</string>
+    <string name="capture_send">发送本地请求 · GET /api/demo</string>
+    <string name="capture_sending">请求中…</string>
+    <string name="capture_request_failed">本地请求失败，请检查服务状态后重试</string>
+    <string name="capture_note">本地请求和浏览器测试均使用模拟数据。部分抓包工具不会显示本机回环流量，可对照这里的请求记录。</string>
+    <style name="CaptureButton" parent="NeoAction">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:minHeight">50dp</item>
+        <item name="android:gravity">center</item>
+    </style>
+</resources>
