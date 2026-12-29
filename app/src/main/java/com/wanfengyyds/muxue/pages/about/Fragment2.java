@@ -1,6 +1,9 @@
 package com.wanfengyyds.muxue.pages.about;
 
 import android.os.Bundle;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.appcompat.app.AlertDialog;
+import com.wanfengyyds.muxue.pages.fragment1.Training;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -29,6 +32,17 @@ public class Fragment2 extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        binding.themePicker.setOnClickListener(v -> {
+            int[] modes = {AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM,
+                    AppCompatDelegate.MODE_NIGHT_NO, AppCompatDelegate.MODE_NIGHT_YES};
+            new AlertDialog.Builder(requireContext())
+                    .setTitle("外观")
+                    .setItems(new String[]{"跟随系统", "浅色", "深色"}, (dialog, which) -> {
+                        requireContext().getSharedPreferences("appearance", 0)
+                                .edit().putInt("mode", modes[which]).apply();
+                        AppCompatDelegate.setDefaultNightMode(modes[which]);
+                    }).show();
+        });
         LinearLayout community = binding.community;
         LinearLayout blbl = binding.blbl;
         LinearLayout tiktok = binding.tiktok;
@@ -54,6 +68,12 @@ public class Fragment2 extends Fragment {
             new ClickAnimate(v);
             apkTools.openUrl("https://jsxposed.org");
         });
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        new Training(requireContext()).render(binding.getRoot());
     }
 
     @Override
