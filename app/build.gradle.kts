@@ -20,8 +20,10 @@ android {
         applicationId = "com.wanfengyyds.muxue"
         minSdk = 24
         targetSdk = 35
-        versionCode = 10
-        versionName = "10.0.0"
+        val releaseName = "10.0.1"
+        require(releaseName.matches(Regex("[1-9][0-9]*[.][0-9][.][0-9]")))
+        versionName = releaseName
+        versionCode = releaseName.replace(".", "").toInt()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

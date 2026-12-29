@@ -87,20 +87,16 @@ git push origin master
 
 ## 4. 版本管理
 
-版本号在 `app/build.gradle.kts` 中维护：
+版本号在 `app/build.gradle.kts` 的 `releaseName` 中维护。主版本可多位，次版本和修订号各占一位。构建时去掉小数点生成 `versionCode`，微验后台使用相同的数字版本码。
 
-```kotlin
-defaultConfig {
-    versionCode = 9        // 整数，每次发布必须递增
-    versionName = "9"      // 展示用版本号
-}
-```
+| 版本名 | 版本码 |
+|---|---|
+| 10.0.1 | 1001 |
+| 10.0.9 | 1009 |
+| 10.1.0 | 1010 |
+| 11.0.0 | 1100 |
 
-发布前务必：
-
-1. 递增 `versionCode`（不能重复，否则无法覆盖安装）。
-2. 按需更新 `versionName`。
-3. 同步更新 `README.md` / Release 说明。
+发布前务必更新 `releaseName`，确认生成的版本码递增，并同步更新 `README.md` / Release 说明。
 
 ---
 
