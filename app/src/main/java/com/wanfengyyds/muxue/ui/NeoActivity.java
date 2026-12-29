@@ -3,9 +3,10 @@ package com.wanfengyyds.muxue.ui;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.view.View;
+import com.wanfengyyds.muxue.catalog.Challenge;
 
 import com.wanfengyyds.muxue.R;
-import com.wanfengyyds.muxue.pages.fragment1.Training;
+import com.wanfengyyds.muxue.ui.arena.TrainingViews;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
@@ -47,12 +48,12 @@ public abstract class NeoActivity extends AppCompatActivity {
         super.setContentView(content);
         View back = content.findViewById(R.id.neo_back);
         if (back != null) {
-            if (back.getTag() != null) {
-                int index = Integer.parseInt(back.getTag().toString());
+            Challenge item = Challenge.forActivity(getClass());
+            if (item != null) {
                 View header = content.findViewById(R.id.title);
                 if (header == null) header = content.findViewById(R.id.art_header);
-                NeoArt.INSTANCE.applyTo(header, index);
-                new Training(this).attach(content, index);
+                NeoArt.INSTANCE.applyTo(header, item);
+                TrainingViews.attach(content, item);
             }
             back.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
         }

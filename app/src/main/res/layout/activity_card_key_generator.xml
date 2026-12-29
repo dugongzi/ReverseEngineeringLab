@@ -13,7 +13,7 @@
         android:minHeight="48dp"
         android:gravity="center_vertical"
         android:contentDescription="@string/neo_back"
-        android:text="@string/neo_level_13"
+        android:text="@string/arena_back"
         android:textSize="15sp" />
 
     <TextView

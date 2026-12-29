@@ -15,22 +15,19 @@
         android:hint="@string/neo_search"
         android:inputType="text"
         android:imeOptions="actionSearch"
-        android:singleLine="true"
-        android:visibility="gone" />
+        android:singleLine="true" />
 
-    <HorizontalScrollView
-        android:id="@+id/filters"
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/modes"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:scrollbars="none"
-        android:visibility="gone">
-
-        <RadioGroup
-            android:id="@+id/categories"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal" />
-    </HorizontalScrollView>
+        android:background="@android:color/transparent"
+        app:tabMode="fixed"
+        app:tabMinWidth="0dp"
+        app:tabPadding="0dp"
+        app:tabTextColor="@color/md_onSurface"
+        app:tabSelectedTextColor="@color/md_primary" />
 
     <TextView
         android:id="@+id/empty"
@@ -42,7 +39,7 @@
         android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerView"
+        android:id="@+id/catalog"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />

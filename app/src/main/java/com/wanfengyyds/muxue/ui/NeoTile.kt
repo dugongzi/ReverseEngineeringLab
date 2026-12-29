@@ -1,6 +1,7 @@
 package com.wanfengyyds.muxue.ui
 
 import android.content.Context
+import com.wanfengyyds.muxue.catalog.Challenge
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.util.AttributeSet
@@ -12,7 +13,7 @@ class NeoTile(context: Context, attrs: AttributeSet) : AppCompatTextView(context
         color = currentTextColor
         alpha = 68
     }
-    private var sticker = context.getDrawable(NeoArt.sticker(0))
+    private var sticker: android.graphics.drawable.Drawable? = null
 
     init {
         gravity = android.view.Gravity.START or android.view.Gravity.BOTTOM
@@ -20,13 +21,13 @@ class NeoTile(context: Context, attrs: AttributeSet) : AppCompatTextView(context
         setLineSpacing(3 * dp, 1f)
     }
 
-    fun bind(label: String, category: String, position: Int) {
-        val badge = (position + 1).toString().padStart(2, '0') + "   /   " + category
+    fun bind(item: Challenge, badge: String) {
+        val label = item.title
         text = android.text.SpannableString("$badge\n$label").apply {
             setSpan(android.text.style.RelativeSizeSpan(0.70f), 0, badge.length, 0)
         }
-        NeoArt.applyTo(this, position)
-        sticker = context.getDrawable(NeoArt.sticker(position))
+        NeoArt.tint(this, item.color)
+        sticker = context.getDrawable(item.icon)
         invalidate()
     }
 

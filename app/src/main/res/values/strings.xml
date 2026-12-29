@@ -62,10 +62,10 @@
     <string name="generated_code_placeholder">--</string>
     <string name="copy_code">复制兑换码</string>
     <string name="tab_catalog">靶场</string>
-    <string name="neo_search">搜索名称或关键词</string>
+    <string name="neo_search">搜索专题或关卡</string>
     <string name="neo_empty">没有匹配的项目，试试其他关键词</string>
     <string name="neo_home">挑一个挑战</string>
-    <string name="neo_pick">精选挑战</string>
+    <string name="recommended_topics">推荐专题</string>
     <string name="neo_all">全部靶场  →</string>
     <string name="profile_tutorials">使用教程</string>
     <string name="profile_other">其他</string>
@@ -73,23 +73,10 @@
     <string name="arena_back">←　返回</string>
     <string name="neo_back">返回</string>
     <string name="jsxposedx_name" translatable="false">JSXPOSEDX</string>
-    <string name="neo_level_1">←　靶场　/　01</string>
-    <string name="neo_level_2">←　靶场　/　02</string>
-    <string name="neo_level_3">←　靶场　/　03</string>
-    <string name="neo_level_4">←　靶场　/　04</string>
-    <string name="neo_level_5">←　靶场　/　05</string>
-    <string name="neo_level_6">←　靶场　/　06</string>
-    <string name="neo_level_7">←　靶场　/　07</string>
-    <string name="neo_level_8">←　靶场　/　08</string>
-    <string name="neo_level_9">←　靶场　/　09</string>
-    <string name="neo_level_10">←　靶场　/　10</string>
-    <string name="neo_level_11">←　靶场　/　11</string>
-    <string name="neo_level_12">←　靶场　/　12</string>
-    <string name="neo_level_13">←　工具</string>
     <string name="training_star">收藏</string>
     <string name="training_done">标记完成</string>
     <string name="training_summary">已完成 %1$d / %2$d　·　收藏 %3$d</string>
-    <string name="training_recent">最近与精选</string>
+    <string name="training_recent">最近使用</string>
     <string name="training_achievements">我的成就</string>
     <string name="training_hint">在详情页勾选收藏或标记完成</string>
     <string name="training_theme">深色模式</string>

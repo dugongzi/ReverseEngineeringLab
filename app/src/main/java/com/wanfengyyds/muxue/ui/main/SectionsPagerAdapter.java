@@ -10,7 +10,8 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 
 import com.wanfengyyds.muxue.R;
-import com.wanfengyyds.muxue.pages.fragment1.Fragment1;
+import com.wanfengyyds.muxue.ui.arena.HomeFragment;
+import com.wanfengyyds.muxue.ui.arena.ArenaFragment;
 import com.wanfengyyds.muxue.pages.about.Fragment2;
 
 public class SectionsPagerAdapter extends FragmentPagerAdapter {
@@ -30,9 +31,9 @@ public class SectionsPagerAdapter extends FragmentPagerAdapter {
         // 根据位置返回对应的Fragment
         switch (position) {
             case 0:
-                return Fragment1.home();
+                return new HomeFragment();
             case 1:
-                return new Fragment1();
+                return new ArenaFragment();
             case 2:
                 return new Fragment2();
             default:

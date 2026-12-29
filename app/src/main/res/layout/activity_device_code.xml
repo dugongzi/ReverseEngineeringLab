@@ -8,13 +8,12 @@
 
     <TextView
         android:id="@+id/neo_back"
-        android:tag="11"
         style="@style/NeoSection"
         android:layout_width="wrap_content"
         android:minHeight="48dp"
         android:gravity="center_vertical"
         android:contentDescription="@string/neo_back"
-        android:text="@string/neo_level_12"
+        android:text="@string/arena_back"
         android:textSize="15sp" />
 
     <LinearLayout
