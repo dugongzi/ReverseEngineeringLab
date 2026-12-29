@@ -49,4 +49,12 @@
     <style name="ProfileRepository">
         <item name="profileCardFill">@color/md_peach</item>
     </style>
+    <string name="kuaishou">快手</string>
+    <string name="xiaohongshu">小红书</string>
+    <style name="ProfileKuaishou">
+        <item name="profileCardFill">@color/neo_yellow</item>
+    </style>
+    <style name="ProfileXiaohongshu">
+        <item name="profileCardFill">@color/md_errorContainer</item>
+    </style>
 </resources>

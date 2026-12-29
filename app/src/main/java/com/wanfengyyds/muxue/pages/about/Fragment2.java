@@ -61,6 +61,16 @@ public class Fragment2 extends Fragment {
             apkTools.openUrl("https://v.douyin.com/Bu-2opOxDIw/");
         });
 
+        binding.kuaishou.setOnClickListener(v -> {
+            new ClickAnimate(v);
+            apkTools.openUrl("https://v.kuaishou.com/KLnkG3YA");
+        });
+
+        binding.xiaohongshu.setOnClickListener(v -> {
+            new ClickAnimate(v);
+            apkTools.openUrl("https://xhslink.com/o/6ZylOkgsvh0");
+        });
+
         binding.githubRepo.setOnClickListener(v -> {
             new ClickAnimate(v);
             apkTools.openUrl("https://github.com/dugongzi/ReverseEngineeringLab");
