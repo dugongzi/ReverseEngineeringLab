@@ -1,5 +1,7 @@
 package com.wanfengyyds.muxue.ui;
 
+import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.view.View;
 
 import com.wanfengyyds.muxue.R;
@@ -14,8 +16,16 @@ import androidx.core.view.WindowInsetsCompat;
 public abstract class NeoActivity extends AppCompatActivity {
     @Override
     protected void onCreate(android.os.Bundle state) {
-        AppCompatDelegate.setDefaultNightMode(getSharedPreferences("appearance", MODE_PRIVATE)
-                .getInt("mode", AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM));
+        SharedPreferences prefs = getSharedPreferences("appearance", MODE_PRIVATE);
+        int mode = prefs.getInt("mode", AppCompatDelegate.MODE_NIGHT_UNSPECIFIED);
+        if (mode != AppCompatDelegate.MODE_NIGHT_YES && mode != AppCompatDelegate.MODE_NIGHT_NO) {
+            // Pin the current appearance once for first launch and legacy settings.
+            int night = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+            mode = night == Configuration.UI_MODE_NIGHT_YES
+                    ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO;
+            prefs.edit().putInt("mode", mode).apply();
+        }
+        AppCompatDelegate.setDefaultNightMode(mode);
         super.onCreate(state);
     }
 

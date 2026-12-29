@@ -1,19 +1,19 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:clipToPadding="false"
+    android:paddingLeft="16dp"
+    android:paddingRight="16dp"
+    android:paddingBottom="8dp">
 
-
-    <ScrollView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:fillViewport="true">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
         <LinearLayout
+            style="@style/NeoHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
@@ -21,107 +21,143 @@
             <TextView
                 style="@style/NeoSection"
                 android:layout_width="match_parent"
-                android:text="@string/training_achievements" />
+                android:drawableEnd="@drawable/sticker_medal"
+                android:gravity="center_vertical"
+                android:text="@string/profile_overview" />
 
-            <include layout="@layout/training_stats" />
+            <TextView
+                android:id="@+id/training_summary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/md_onSurface"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <ProgressBar
+                android:id="@+id/training_progress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="18dp"
+                android:progressBackgroundTint="@color/md_surface"
+                android:progressTint="@color/md_secondary" />
+
+            <TextView
+                android:id="@+id/badge_toggle"
+                style="@style/ProfileRow"
+                android:text="@string/training_achievements" />
 
             <TextView
                 android:id="@+id/training_badges"
-                style="@style/NeoPanel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:lineSpacingExtra="8dp"
-                android:textColor="@color/md_onSurface" />
-
-            <TextView
-                android:id="@+id/theme_picker"
-                style="@style/NeoAction"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="12dp"
-                android:gravity="center"
-                android:text="@string/training_theme" />
-
-            <TextView
-                style="@style/NeoHeader"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:drawableEnd="@drawable/neo_pad"
-                android:gravity="center_vertical"
-                android:text="@string/neo_links" />
-
-            <LinearLayout
-                android:id="@+id/community"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                style="@style/NeoPanel"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                tools:ignore="UselessParent">
-                <ImageView
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
-                    android:src="@drawable/muxue" />
-                <TextView
-                    android:layout_marginStart="12dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/muxue"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/blbl"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                style="@style/NeoPanel"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                tools:ignore="UselessParent">
-                <TextView
-                    android:layout_marginStart="12dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/blbl"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/tiktok"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                style="@style/NeoPanel"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                tools:ignore="UselessParent">
-                <TextView
-                    android:layout_marginStart="12dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/tiktok"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/update"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                style="@style/NeoPanel"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                tools:ignore="UselessParent">
-                <TextView
-                    android:id="@+id/vip_level"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/update"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                android:lineSpacingExtra="6dp"
+                android:textColor="@color/md_onSurface"
+                android:visibility="gone" />
         </LinearLayout>
-    </ScrollView>
-</LinearLayout>
+
+        <LinearLayout
+            style="@style/NeoCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="10dp">
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/theme_switch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:gravity="center_vertical"
+                android:saveEnabled="false"
+                android:text="@string/training_theme"
+                android:textColor="@color/md_onSurface"
+                android:textStyle="bold"
+                android:thumb="@drawable/theme_thumb"
+                app:thumbTint="@null"
+                app:trackTint="@null"
+                app:track="@drawable/theme_track"
+                app:showText="false"
+                app:switchMinWidth="58dp"
+                app:switchPadding="6dp" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/NeoSection"
+            android:layout_width="match_parent"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/profile_tutorials"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/blbl"
+                android:theme="@style/ProfileTv"
+                android:layout_marginEnd="5dp"
+                android:drawableStart="@drawable/profile_blbl"
+                style="@style/ProfileLink"
+                android:text="@string/blbl" />
+
+            <TextView
+                android:id="@+id/tiktok"
+                android:theme="@style/ProfileMusic"
+                android:layout_marginStart="5dp"
+                android:drawableStart="@drawable/profile_tiktok"
+                style="@style/ProfileLink"
+                android:text="@string/tiktok" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/NeoSection"
+            android:layout_width="match_parent"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/profile_other"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/community"
+                android:theme="@style/ProfileBot"
+                android:layout_marginEnd="5dp"
+                android:drawableStart="@drawable/profile_community"
+                style="@style/ProfileLink"
+                android:text="@string/muxue" />
+
+            <TextView
+                android:id="@+id/update"
+                android:theme="@style/ProfileRefresh"
+                android:layout_marginStart="5dp"
+                android:drawableStart="@drawable/profile_update"
+                style="@style/ProfileLink"
+                android:text="@string/profile_update" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/github_repo"
+            style="@style/ProfileLink"
+            android:theme="@style/ProfileRepository"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="0"
+            android:layout_marginTop="10dp"
+            android:drawableStart="@drawable/profile_repository"
+            android:drawableEnd="@drawable/profile_external"
+            android:text="@string/profile_repository" />
+    </LinearLayout>
+</ScrollView>

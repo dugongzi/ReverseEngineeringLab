@@ -67,7 +67,9 @@
     <string name="neo_home">挑一个挑战</string>
     <string name="neo_pick">精选挑战</string>
     <string name="neo_all">全部靶场  →</string>
-    <string name="neo_links">社区与更新</string>
+    <string name="profile_tutorials">使用教程</string>
+    <string name="profile_other">其他</string>
+    <string name="profile_update">更新检测</string>
     <string name="neo_back">返回</string>
     <string name="neo_tools">工具 ↗</string>
     <string name="neo_level_1">←　靶场　/　01</string>
@@ -89,5 +91,5 @@
     <string name="training_recent">最近与精选</string>
     <string name="training_achievements">我的成就</string>
     <string name="training_hint">在详情页勾选收藏或标记完成</string>
-    <string name="training_theme">外观</string>
+    <string name="training_theme">深色模式</string>
 </resources>

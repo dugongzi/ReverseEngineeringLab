@@ -50,7 +50,7 @@ public final class Training {
         });
     }
 
-    public void render(View root) {
+    public int render(View root) {
         int completed = 0, stars = 0;
         java.util.Set<Integer> groups = new java.util.HashSet<>();
         for (int i = 0; i < Features.list.length; i++) {
@@ -66,13 +66,17 @@ public final class Training {
         ProgressBar bar = root.findViewById(R.id.training_progress);
         bar.setMax(total);
         bar.setProgress(completed, true);
+        boolean[] earned = {completed > 0, completed >= total / 2, groups.size() == 4, completed == total};
+        int count = 0;
+        for (boolean unlocked : earned) if (unlocked) count++;
         TextView badges = root.findViewById(R.id.training_badges);
         if (badges != null) {
-            badges.setText(mark(completed > 0) + "初次完成　·　完成 1 项\n"
-                    + mark(completed >= total / 2) + "渐入佳境　·　完成一半\n"
-                    + mark(groups.size() == 4) + "全能选手　·　覆盖四类\n"
-                    + mark(completed == total) + "全场通关　·　全部完成");
+            badges.setText(mark(earned[0]) + "初次完成　·　完成 1 项\n"
+                    + mark(earned[1]) + "渐入佳境　·　完成一半\n"
+                    + mark(earned[2]) + "全能选手　·　覆盖四类\n"
+                    + mark(earned[3]) + "全场通关　·　全部完成");
         }
+        return count;
     }
 
     private String mark(boolean earned) { return earned ? "★  " : "☆  "; }
