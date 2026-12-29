@@ -3,7 +3,7 @@ package com.wanfengyyds.muxue.pages.about;
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatDelegate;
 import android.content.res.Configuration;
-import com.wanfengyyds.muxue.pages.fragment1.Training;
+import com.wanfengyyds.muxue.ui.arena.TrainingViews;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -84,7 +84,7 @@ public class Fragment2 extends Fragment {
     }
 
     private void refreshOverview() {
-        int count = new Training(requireContext()).render(binding.getRoot());
+        int count = TrainingViews.render(binding.getRoot());
         boolean expanded = binding.trainingBadges.getVisibility() == View.VISIBLE;
         binding.badgeToggle.setText(getString(R.string.profile_earned, count,
                 getString(expanded ? R.string.profile_collapse : R.string.profile_expand)));

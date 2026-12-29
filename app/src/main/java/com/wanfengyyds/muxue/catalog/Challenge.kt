@@ -1,0 +1,54 @@
+package com.wanfengyyds.muxue.catalog
+
+import android.app.Activity
+import com.wanfengyyds.muxue.R
+import com.wanfengyyds.muxue.pages.fragment1.contactsactivity.ContactsActivity
+import com.wanfengyyds.muxue.pages.fragment1.devicecode.DeviceCodeActivity
+import com.wanfengyyds.muxue.pages.fragment1.encrypthook.EncyptHook
+import com.wanfengyyds.muxue.pages.fragment1.gpshook.GpsActivity
+import com.wanfengyyds.muxue.pages.fragment1.hmachook.HmacHook
+import com.wanfengyyds.muxue.pages.fragment1.md5shahook.Md5ShaHook
+import com.wanfengyyds.muxue.pages.fragment1.nopcap.NoPCap
+import com.wanfengyyds.muxue.pages.fragment1.screenshothook.ScreenshotHook
+import com.wanfengyyds.muxue.pages.fragment1.updatehook.UpdateHookActivity
+import com.wanfengyyds.muxue.pages.fragment1.viphook.VipHookActivity
+import com.wanfengyyds.muxue.pages.fragment1.viphook2.VipHook2Activity
+import com.wanfengyyds.muxue.pages.fragment1.viphook3.VipHook3Activity
+
+enum class Challenge(
+    val title: String,
+    val destination: Class<out Activity>,
+    val icon: Int,
+    val color: Int
+) {
+    VIP("会员状态", VipHookActivity::class.java,
+        R.drawable.sticker_crown, R.color.neo_pink),
+    UPDATE("版本更新", UpdateHookActivity::class.java,
+        R.drawable.sticker_update, R.color.md_peach),
+    SCREENSHOT("截屏测试", ScreenshotHook::class.java,
+        R.drawable.sticker_camera, R.color.md_peach),
+    VIP_ADVANCED("会员进阶", VipHook2Activity::class.java,
+        R.drawable.sticker_gem, R.color.neo_pink),
+    NETWORK("抓包检测", NoPCap::class.java,
+        R.drawable.sticker_wave, R.color.md_sky),
+    AES("AES 加密", EncyptHook::class.java,
+        R.drawable.sticker_lock, R.color.md_primaryContainer),
+    HMAC("HMAC", HmacHook::class.java,
+        R.drawable.sticker_shield, R.color.md_primaryContainer),
+    HASH("MD5 / SHA", Md5ShaHook::class.java,
+        R.drawable.sticker_hash, R.color.md_primaryContainer),
+    VIP_TYPE("会员类型", VipHook3Activity::class.java,
+        R.drawable.sticker_medal, R.color.neo_pink),
+    CONTACTS("通讯录", ContactsActivity::class.java,
+        R.drawable.sticker_book, R.color.md_secondaryContainer),
+    GPS("定位测试", GpsActivity::class.java,
+        R.drawable.sticker_pin, R.color.md_secondaryContainer),
+    DEVICE("机器码识别", DeviceCodeActivity::class.java,
+        R.drawable.sticker_chip, R.color.md_secondaryContainer);
+
+    companion object {
+        val all = values().toList()
+        private val byActivity = all.associateBy { it.destination }
+        @JvmStatic fun forActivity(type: Class<out Activity>) = byActivity[type]
+    }
+}
