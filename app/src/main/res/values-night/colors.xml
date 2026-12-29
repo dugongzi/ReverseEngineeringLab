@@ -1,0 +1,20 @@
+<resources>
+    <color name="md_primary">#DDBAFF</color>
+    <color name="md_onPrimary">#402653</color>
+    <color name="md_primaryContainer">#48365E</color>
+    <color name="md_secondary">#99DCC7</color>
+    <color name="md_onSecondary">#123C34</color>
+    <color name="md_secondaryContainer">#254B43</color>
+    <color name="md_background">#201C26</color>
+    <color name="md_surface">#292431</color>
+    <color name="md_onSurface">#F8EFFD</color>
+    <color name="md_error">#FFB2BD</color>
+    <color name="md_errorContainer">#632F40</color>
+    <color name="md_peach">#573B36</color>
+    <color name="md_sky">#2C4259</color>
+    <color name="neo_ink">#CBBFD8</color>
+    <color name="neo_accent">#274C5C</color>
+    <color name="neo_yellow">#594925</color>
+    <color name="neo_pink">#583546</color>
+    <color name="neo_dot">#473E52</color>
+</resources>

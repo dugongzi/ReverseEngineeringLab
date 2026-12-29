@@ -1,0 +1,6 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/md_background" />
+    <item>
+        <bitmap android:src="@drawable/neo_dot" android:tileMode="repeat" android:tint="@color/neo_dot" />
+    </item>
+</layer-list>

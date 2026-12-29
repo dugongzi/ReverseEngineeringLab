@@ -1,0 +1,57 @@
+<resources>
+    <dimen name="neo_outline">2dp</dimen>
+    <dimen name="neo_radius">14dp</dimen>
+    <dimen name="neo_shadow">4dp</dimen>
+
+    <style name="NeoPaper">
+        <item name="android:background">@drawable/neo_paper</item>
+    </style>
+
+    <style name="NeoCard">
+        <item name="android:background">@drawable/card_border</item>
+    </style>
+
+    <style name="NeoHeader">
+        <item name="android:background">@drawable/neo_header</item>
+        <item name="android:minHeight">?actionBarSize</item>
+        <item name="android:padding">@dimen/appbar_padding</item>
+        <item name="android:textAppearance">@style/TextAppearance.Widget.AppCompat.Toolbar.Title</item>
+        <item name="android:textColor">@color/md_onSurface</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="NeoButton">
+        <item name="android:stateListAnimator">@animator/neo_press</item>
+        <item name="android:background">@drawable/neo_button</item>
+        <item name="android:textColor">@color/md_onSurface</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="NeoSection">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/md_onSurface</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="NeoTile" parent="NeoCard">
+        <item name="android:stateListAnimator">@animator/neo_press</item>
+        <item name="android:textColor">@color/md_onSurface</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:layout_margin">5dp</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:minHeight">112dp</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+    <style name="NeoPanel" parent="NeoCard">
+        <item name="android:minHeight">84dp</item>
+        <item name="android:padding">18dp</item>
+    </style>
+
+    <style name="NeoAction" parent="NeoButton">
+        <item name="android:minHeight">60dp</item>
+        <item name="android:padding">12dp</item>
+    </style>
+</resources>

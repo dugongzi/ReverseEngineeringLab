@@ -1,0 +1,11 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="@dimen/neo_shadow" android:top="@dimen/neo_shadow"
+        android:drawable="@drawable/neo_shadow" />
+    <item android:id="@+id/neo_face" android:right="@dimen/neo_shadow" android:bottom="@dimen/neo_shadow">
+        <shape>
+            <corners android:radius="@dimen/neo_radius" />
+            <solid android:color="@color/neo_yellow" />
+            <stroke android:width="@dimen/neo_outline" android:color="@color/neo_ink" />
+        </shape>
+    </item>
+</layer-list>

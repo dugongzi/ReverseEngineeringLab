@@ -1,20 +1,20 @@
 <resources>
-    <!-- 主色调 -->
-    <color name="md_primary">#6750A4</color>
+    <color name="md_primary">#70528C</color>
     <color name="md_onPrimary">#FFFFFF</color>
-    <color name="md_primaryContainer">#EADDFF</color>
-
-    <!-- 副色调 -->
-    <color name="md_secondary">#625B71</color>
+    <color name="md_primaryContainer">#D8C2FF</color>
+    <color name="md_secondary">#316B60</color>
     <color name="md_onSecondary">#FFFFFF</color>
-    <color name="md_secondaryContainer">#E8DEF8</color>
-
-    <!-- 背景和表面色 -->
-    <color name="md_background">#FFFBFE</color>
-    <color name="md_surface">#FFFBFE</color>
-    <color name="md_onSurface">#1C1B1F</color>
-
-    <!-- 错误色 -->
-    <color name="md_error">#B3261E</color>
-    <color name="md_errorContainer">#F9DEDC</color>
+    <color name="md_secondaryContainer">#A5EFD4</color>
+    <color name="md_background">#FFF9F5</color>
+    <color name="md_surface">#FFFDFB</color>
+    <color name="md_onSurface">#393044</color>
+    <color name="md_error">#A63753</color>
+    <color name="md_errorContainer">#FFDFE6</color>
+    <color name="md_peach">#FFE1D2</color>
+    <color name="md_sky">#AFDFFF</color>
+    <color name="neo_ink">#302939</color>
+    <color name="neo_accent">#ADEAFF</color>
+    <color name="neo_yellow">#FFE270</color>
+    <color name="neo_pink">#FFBAD5</color>
+    <color name="neo_dot">#DDD5E4</color>
 </resources>

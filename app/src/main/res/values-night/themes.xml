@@ -1,7 +1,7 @@
 <resources>
-    <style name="Theme.逆向靶场PRO" parent="Theme.Material3.DayNight.NoActionBar" />
+    <style name="Theme.逆向靶场PRO" parent="Theme.Macaron" />
   <!-- Base application theme. -->
-    <style name="Base.Theme.逆向靶场PRO" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.逆向靶场PRO" parent="Theme.Macaron">
         <!-- Customize your dark theme here. -->
         <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
     </style>

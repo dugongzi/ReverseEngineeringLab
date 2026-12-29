@@ -1,6 +1,22 @@
 <resources>
+    <style name="Theme.Macaron" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/md_primary</item>
+        <item name="colorOnPrimary">@color/md_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/md_primaryContainer</item>
+        <item name="colorSecondary">@color/md_secondary</item>
+        <item name="colorOnSecondary">@color/md_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/md_secondaryContainer</item>
+        <item name="android:colorBackground">@color/md_background</item>
+        <item name="colorSurface">@color/md_surface</item>
+        <item name="colorOnSurface">@color/md_onSurface</item>
+        <item name="colorError">@color/md_error</item>
+        <item name="colorErrorContainer">@color/md_errorContainer</item>
+        <item name="colorOnPrimaryContainer">@color/md_onSurface</item>
+        <item name="colorOnSecondaryContainer">@color/md_onSurface</item>
+    </style>
 
-    <style name="Theme.逆向靶场PRO" parent="Theme.Material3.DayNight.NoActionBar">
+
+    <style name="Theme.逆向靶场PRO" parent="Theme.Macaron">
         <!-- 关键属性：让状态栏透明 -->
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
@@ -20,7 +36,7 @@
 
     <style name="Theme.逆向靶场PRO.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
   <!-- Base application theme. -->
-    <style name="Base.Theme.逆向靶场PRO" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.逆向靶场PRO" parent="Theme.Macaron">
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
