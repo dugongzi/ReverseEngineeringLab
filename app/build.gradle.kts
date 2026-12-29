@@ -5,6 +5,11 @@ plugins {
     alias(libs.plugins.kotlin.android)
 }
 
+val updateConfig = Properties().apply {
+    val file = rootProject.file(".env")
+    if (file.isFile) file.inputStream().use { load(it) }
+}
+
 val keystoreProperties = Properties().apply {
     val propsFile = rootProject.file("local.properties")
     if (propsFile.exists()) {
@@ -24,6 +29,11 @@ android {
         require(releaseName.matches(Regex("[1-9][0-9]*[.][0-9][.][0-9]")))
         versionName = releaseName
         versionCode = releaseName.replace(".", "").toInt()
+        for (key in listOf("API_URL", "APP_ID")) {
+            val value = updateConfig.getProperty(key, "").trim()
+            require(value.none { it == '"' || it == '\\' || it.isISOControl() }) { "Invalid .env value for $key" }
+            buildConfigField("String", key, "\"$value\"")
+        }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -52,6 +62,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     buildFeatures {
+        buildConfig = true
         viewBinding = true
     }
     kotlinOptions {
