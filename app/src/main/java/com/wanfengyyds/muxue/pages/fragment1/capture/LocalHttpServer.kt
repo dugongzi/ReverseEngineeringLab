@@ -13,7 +13,7 @@ class LocalHttpServer : Closeable {
     @Volatile private var listener: ServerSocket? = null
     @Volatile private var client: Socket? = null
 
-    fun start(ready: (String) -> Unit, request: (String) -> Unit, failed: () -> Unit) {
+    fun start(ready: (String) -> Unit, request: (Exchange) -> Unit, failed: () -> Unit) {
         thread(name = "local-http") {
             try {
                 val server = try { bind(18080) } catch (_: BindException) { bind(0) }
@@ -73,7 +73,7 @@ class LocalHttpServer : Closeable {
         }
     }
 
-    private fun respond(socket: Socket, report: (String) -> Unit) {
+    private fun respond(socket: Socket, report: (Exchange) -> Unit) {
         socket.soTimeout = 2000
         val input = socket.getInputStream().buffered()
         val header = StringBuilder()
@@ -84,6 +84,7 @@ class LocalHttpServer : Closeable {
             if (byte < 0) return
             header.append(byte.toChar())
         }
+        val started = System.nanoTime()
         val parts = header.toString().substringBefore("\r\n").split(' ')
         if (parts.size != 3) return
         val method = if (parts[0] == "GET") "GET" else "OTHER"
@@ -111,7 +112,8 @@ class LocalHttpServer : Closeable {
             flush()
         }
         val route = if (path in listOf("/", "/api/demo", "/missing")) path else "other"
-        report(status.take(3) + "  $method  $route")
+        report(Exchange(method, route, status, headers.trimEnd(), body, size,
+            (System.nanoTime() - started) / 1_000_000))
     }
 
     override fun close() {

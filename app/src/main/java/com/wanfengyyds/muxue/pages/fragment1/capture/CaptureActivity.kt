@@ -80,7 +80,7 @@ class CaptureActivity : NeoActivity() {
                 ui.requestLog.text = ""
             } },
             request = { line -> update {
-                recent.addFirst(line)
+                recent.addFirst(line.summary)
                 if (recent.size > 5) recent.removeLast()
                 count++
                 ui.requestCount.text = getString(R.string.capture_count, count)
