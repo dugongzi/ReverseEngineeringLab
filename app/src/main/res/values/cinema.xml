@@ -1,0 +1,12 @@
+<resources>
+    <style name="CinemaTheme" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">#0B0B0E</item>
+        <item name="android:statusBarColor">#0B0B0E</item>
+        <item name="android:navigationBarColor">#101014</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimary">#FFD46A</item>
+        <item name="colorOnPrimary">#231706</item>
+        <item name="colorSurface">#1B1B20</item>
+        <item name="colorOnSurface">#FFF9EB</item>
+    </style>
+</resources>
