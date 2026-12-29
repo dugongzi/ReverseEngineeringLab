@@ -3,17 +3,16 @@ package com.wanfengyyds.muxue;
 
 import android.os.Bundle;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.wanfengyyds.muxue.ui.NeoActivity;
 import androidx.viewpager.widget.ViewPager;
 
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.tabs.TabLayout;
 import com.wanfengyyds.muxue.databinding.ActivityMainBinding;
 import com.wanfengyyds.muxue.ui.main.SectionsPagerAdapter;
 import com.wanfengyyds.muxue.utils.ApkTools;
 import com.wanfengyyds.muxue.utils.LogX;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends NeoActivity {
 
     private ActivityMainBinding binding;
 
@@ -29,10 +28,10 @@ public class MainActivity extends AppCompatActivity {
         viewPager.setAdapter(sectionsPagerAdapter);
         TabLayout tabs = binding.tabs;
         tabs.setupWithViewPager(viewPager);
-        FloatingActionButton fab = binding.fab;
+
 
         ApkTools apkTools = new ApkTools(this);
-        fab.setOnClickListener(view -> {
+        binding.fab.setOnClickListener(view -> {
             try {
                 if (apkTools.isInstall("com.jsxposed.x")) {
                     apkTools.openApp("com.jsxposed.x");

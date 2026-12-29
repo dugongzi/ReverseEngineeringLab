@@ -16,11 +16,11 @@ import com.wanfengyyds.muxue.pages.about.Fragment2;
 public class SectionsPagerAdapter extends FragmentPagerAdapter {
 
     @StringRes
-    private static final int[] TAB_TITLES = new int[]{R.string.tab_text_1, R.string.tab_text_2};
+    private static final int[] TAB_TITLES = new int[]{R.string.tab_text_1, R.string.tab_catalog, R.string.tab_text_2};
     private final Context mContext;
 
     public SectionsPagerAdapter(Context context, FragmentManager fm) {
-        super(fm);
+        super(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT);
         mContext = context;
     }
 
@@ -30,8 +30,10 @@ public class SectionsPagerAdapter extends FragmentPagerAdapter {
         // 根据位置返回对应的Fragment
         switch (position) {
             case 0:
-                return new Fragment1();
+                return Fragment1.home();
             case 1:
+                return new Fragment1();
+            case 2:
                 return new Fragment2();
             default:
                 return new PlaceholderFragment();
@@ -46,7 +48,6 @@ public class SectionsPagerAdapter extends FragmentPagerAdapter {
 
     @Override
     public int getCount() {
-        // Show 2 total pages.
-        return 2;
+        return TAB_TITLES.length;
     }
 }

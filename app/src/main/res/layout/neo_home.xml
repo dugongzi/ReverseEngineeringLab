@@ -1,0 +1,61 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="5dp">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/continue_training"
+            style="@style/NeoHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="174dp"
+            android:paddingTop="46dp"
+            android:drawablePadding="6dp"
+            android:drawableEnd="@drawable/neo_pad"
+            android:gravity="center_vertical"
+            android:text="@string/neo_home"
+            android:textSize="25sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="12dp"
+            android:background="@drawable/neo_button"
+            android:padding="9dp"
+            android:rotation="-4"
+            android:letterSpacing="0.12"
+            android:text="REVERSE  /  LAB"
+            android:textColor="@color/md_onSurface"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+    <include layout="@layout/training_stats" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:layout_marginTop="12dp">
+
+        <TextView
+            style="@style/NeoSection"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:id="@+id/home_section"
+            android:text="@string/neo_pick" />
+
+        <TextView
+            android:id="@+id/show_all"
+            style="@style/NeoButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="14dp"
+            android:text="@string/neo_all" />
+    </LinearLayout>
+</LinearLayout>
