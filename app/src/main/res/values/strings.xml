@@ -71,7 +71,7 @@
     <string name="profile_other">其他</string>
     <string name="profile_update">更新检测</string>
     <string name="neo_back">返回</string>
-    <string name="neo_tools">工具 ↗</string>
+    <string name="jsxposedx_name" translatable="false">JSXPOSEDX</string>
     <string name="neo_level_1">←　靶场　/　01</string>
     <string name="neo_level_2">←　靶场　/　02</string>
     <string name="neo_level_3">←　靶场　/　03</string>

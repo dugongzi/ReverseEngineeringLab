@@ -22,13 +22,22 @@
         <TextView
             android:id="@+id/fab"
             style="@style/NeoButton"
+            android:theme="@style/JsxposedEntry"
+            android:background="@drawable/profile_card"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minHeight="48dp"
-            android:padding="12dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="12dp"
             android:gravity="center"
-            android:contentDescription="JsXposedX"
-            android:text="@string/neo_tools" />
+            android:drawableStart="@drawable/jsxposedx_icon"
+            android:drawablePadding="6dp"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.035"
+            android:textSize="12sp"
+            android:text="@string/jsxposedx_name" />
     </LinearLayout>
 
     <androidx.viewpager.widget.ViewPager
