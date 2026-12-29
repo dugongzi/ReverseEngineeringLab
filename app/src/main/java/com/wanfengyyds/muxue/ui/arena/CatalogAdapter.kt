@@ -8,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.wanfengyyds.muxue.R
@@ -104,8 +105,23 @@ class CatalogAdapter(list: RecyclerView) : RecyclerView.Adapter<CatalogAdapter.H
             is Row.Exercise -> {
                 view.bindTarget(if (row.showTarget) row.item.target else null)
                 val item = row.item
-                val state = if (training.done(item)) "✓ 已完成" else "未完成"
+                val state = (if (item.immersive) "实战篇 · " else "") +
+                    (if (training.done(item)) "✓ 已完成" else "未完成")
                 view.findViewById<NeoTile>(R.id.item_text).bind(item, state + if (training.favorite(item)) "   ★" else "")
+                view.setOnLongClickListener(null)
+                view.isLongClickable = item.immersive
+                if (item.immersive) view.setOnLongClickListener {
+                    val choices = arrayOf("收藏关卡", "标记完成")
+                    val checked = booleanArrayOf(training.favorite(item), training.done(item))
+                    AlertDialog.Builder(context).setTitle(item.title)
+                        .setMultiChoiceItems(choices, checked) { _, which, value ->
+                            if (which == 0) training.setFavorite(item, value) else training.setDone(item, value)
+                        }
+                        .setPositiveButton(android.R.string.ok, null)
+                        .setOnDismissListener { notifyDataSetChanged() }
+                        .show()
+                    true
+                }
                 view.setOnClickListener {
                     ClickAnimate(it)
                     context.startActivity(Intent(context, item.destination))

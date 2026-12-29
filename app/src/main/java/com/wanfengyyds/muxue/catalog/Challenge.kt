@@ -1,6 +1,9 @@
 package com.wanfengyyds.muxue.catalog
 
 import android.app.Activity
+import com.wanfengyyds.muxue.cinema.CinemaActivity
+import com.wanfengyyds.muxue.pages.fragment1.capture.DemoRoute
+import com.wanfengyyds.muxue.pages.fragment1.capture.AesResponseActivity
 import com.wanfengyyds.muxue.R
 import com.wanfengyyds.muxue.pages.fragment1.contactsactivity.ContactsActivity
 import com.wanfengyyds.muxue.pages.fragment1.devicecode.DeviceCodeActivity
@@ -25,7 +28,9 @@ enum class Challenge(
     val destination: Class<out Activity>,
     val icon: Int,
     val color: Int,
-    val target: RequestTarget? = null
+    val target: RequestTarget? = null,
+    val route: DemoRoute? = null,
+    val immersive: Boolean = false
 ) {
     VIP("会员状态", VipHookActivity::class.java,
         R.drawable.sticker_crown, R.color.neo_pink),
@@ -37,6 +42,10 @@ enum class Challenge(
         R.drawable.sticker_gem, R.color.neo_pink),
     NETWORK("抓包检测", NoPCap::class.java,
         R.drawable.sticker_wave, R.color.md_sky, RequestTarget.EXTERNAL),
+    CINEMA("获取会员权益", CinemaActivity::class.java,
+        R.drawable.sticker_crown, R.color.md_primaryContainer, RequestTarget.LOCAL, DemoRoute.CINEMA, immersive = true),
+    AES_RESPONSE("AES 加密响应", AesResponseActivity::class.java,
+        R.drawable.sticker_lock, R.color.md_secondaryContainer, RequestTarget.LOCAL, DemoRoute.AES),
     AES("AES 加密", EncyptHook::class.java,
         R.drawable.sticker_lock, R.color.md_primaryContainer),
     HMAC("HMAC", HmacHook::class.java,

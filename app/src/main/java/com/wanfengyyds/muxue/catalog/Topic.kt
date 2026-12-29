@@ -23,7 +23,7 @@ object TopicRepository {
         Topic("member", "会员专题", "会员状态、等级与权益", R.drawable.sticker_crown, R.color.neo_pink,
             listOf(Challenge.VIP, Challenge.VIP_ADVANCED, Challenge.VIP_TYPE)),
         Topic("network", "抓包专题", "网络请求与响应", R.drawable.sticker_wave, R.color.md_sky,
-            listOf(Challenge.NETWORK, Challenge.VIP_TYPE),
+            listOf(Challenge.AES_RESPONSE, Challenge.CINEMA, Challenge.NETWORK, Challenge.VIP_TYPE),
             listOf(TopicTool("本地 HTTP 服务", R.drawable.sticker_wave, CaptureActivity::class.java)),
             showTargets = true, guide = R.string.capture_guide),
         Topic("crypto", "加密专题", "加密、消息认证与摘要", R.drawable.sticker_lock, R.color.md_primaryContainer,
