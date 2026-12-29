@@ -80,4 +80,5 @@
     <string name="training_achievements">我的成就</string>
     <string name="training_hint">在详情页勾选收藏或标记完成</string>
     <string name="training_theme">深色模式</string>
+    <string name="official_site_caption" translatable="false">官网:jsxposed.org</string>
 </resources>
