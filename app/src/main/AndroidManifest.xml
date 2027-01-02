@@ -101,6 +101,18 @@
         <activity
             android:name=".pages.fragment1.viphook.VipHookActivity"
             android:exported="false" />
+        <activity
+            android:name=".pages.fragment1.soguard.SoGuardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".pages.fragment1.envguard.EnvGuardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".pages.fragment1.vmp.VmpActivity"
+            android:exported="false" />
+        <activity
+            android:name=".pages.fragment1.signatureguard.SignatureGuardActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

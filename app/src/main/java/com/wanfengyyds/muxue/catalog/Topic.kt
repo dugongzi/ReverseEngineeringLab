@@ -31,7 +31,9 @@ object TopicRepository {
         Topic("system", "系统专题", "截屏与版本更新", R.drawable.sticker_update, R.color.md_peach,
             listOf(Challenge.SCREENSHOT, Challenge.UPDATE)),
         Topic("device", "设备专题", "通讯录、定位与设备标识", R.drawable.sticker_chip, R.color.md_secondaryContainer,
-            listOf(Challenge.CONTACTS, Challenge.GPS, Challenge.DEVICE))
+            listOf(Challenge.CONTACTS, Challenge.GPS, Challenge.DEVICE)),
+        Topic("protect", "加固对抗", "SO 校验、环境检测、代码虚拟化与签名校验", R.drawable.sticker_native, R.color.md_primaryContainer,
+            listOf(Challenge.SO_GUARD, Challenge.ENV_GUARD, Challenge.VMP, Challenge.SIGNATURE))
     )
 
     fun topicsFor(item: Challenge) = all.filter { item in it.challenges }

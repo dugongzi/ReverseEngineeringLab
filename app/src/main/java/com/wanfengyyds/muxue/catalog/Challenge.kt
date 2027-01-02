@@ -8,15 +8,19 @@ import com.wanfengyyds.muxue.R
 import com.wanfengyyds.muxue.pages.fragment1.contactsactivity.ContactsActivity
 import com.wanfengyyds.muxue.pages.fragment1.devicecode.DeviceCodeActivity
 import com.wanfengyyds.muxue.pages.fragment1.encrypthook.EncyptHook
+import com.wanfengyyds.muxue.pages.fragment1.envguard.EnvGuardActivity
 import com.wanfengyyds.muxue.pages.fragment1.gpshook.GpsActivity
 import com.wanfengyyds.muxue.pages.fragment1.hmachook.HmacHook
 import com.wanfengyyds.muxue.pages.fragment1.md5shahook.Md5ShaHook
 import com.wanfengyyds.muxue.pages.fragment1.nopcap.NoPCap
 import com.wanfengyyds.muxue.pages.fragment1.screenshothook.ScreenshotHook
+import com.wanfengyyds.muxue.pages.fragment1.signatureguard.SignatureGuardActivity
+import com.wanfengyyds.muxue.pages.fragment1.soguard.SoGuardActivity
 import com.wanfengyyds.muxue.pages.fragment1.updatehook.UpdateHookActivity
 import com.wanfengyyds.muxue.pages.fragment1.viphook.VipHookActivity
 import com.wanfengyyds.muxue.pages.fragment1.viphook2.VipHook2Activity
 import com.wanfengyyds.muxue.pages.fragment1.viphook3.VipHook3Activity
+import com.wanfengyyds.muxue.pages.fragment1.vmp.VmpActivity
 
 enum class RequestTarget(val label: Int, val fill: Int) {
     LOCAL(R.string.target_local, R.color.md_secondaryContainer),
@@ -59,7 +63,15 @@ enum class Challenge(
     GPS("定位测试", GpsActivity::class.java,
         R.drawable.sticker_pin, R.color.md_secondaryContainer),
     DEVICE("机器码识别", DeviceCodeActivity::class.java,
-        R.drawable.sticker_chip, R.color.md_secondaryContainer);
+        R.drawable.sticker_chip, R.color.md_secondaryContainer),
+    SO_GUARD("SO 层校验", SoGuardActivity::class.java,
+        R.drawable.sticker_native, R.color.md_sky),
+    ENV_GUARD("环境检测", EnvGuardActivity::class.java,
+        R.drawable.sticker_radar, R.color.md_secondaryContainer),
+    VMP("代码虚拟化", VmpActivity::class.java,
+        R.drawable.sticker_vm, R.color.md_primaryContainer),
+    SIGNATURE("签名校验", SignatureGuardActivity::class.java,
+        R.drawable.sticker_seal, R.color.md_peach);
 
     companion object {
         val all = values().toList()
