@@ -10,10 +10,11 @@ import java.net.Socket
 import kotlin.concurrent.thread
 
 enum class DemoRoute(val path: String) {
-    PLAIN("/api/demo"), AES("/api/aes"), CINEMA("/api/cinema/member")
+    HLS_MASTER("/hls/master.m3u8"), HLS("/hls/full.m3u8"), PLAIN("/api/demo"), AES("/api/aes"), CINEMA("/api/cinema/member")
 }
 
 class LocalHttpServer : Closeable {
+    @Volatile var video: VideoLesson? = null
     private val account = CinemaProfile(CinemaProfile.NAME, CinemaProfile.ID, false, 0L)
 
     fun readMembership(response: String): CinemaProfile {
@@ -102,7 +103,10 @@ class LocalHttpServer : Closeable {
         if (parts.size != 3) return
         val method = if (parts[0] == "GET") "GET" else "OTHER"
         val path = parts[1].substringBefore('?')
+        val lesson = video
+        val media = if (method == "GET") lesson?.response(path) else null
         val (status, body) = when {
+            media != null -> "200 OK" to media.summary
             method != "GET" -> "405 Method Not Allowed" to """{"error":"GET only"}"""
             path == "/" -> "200 OK" to """<!doctype html><meta charset="utf-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -121,22 +125,29 @@ class LocalHttpServer : Closeable {
             else -> "404 Not Found" to """{"error":"not found"}"""
         }
         val type = when {
+            media != null -> media.type
             path == "/" && method == "GET" -> "text/html"
             else -> "application/json"
         }
-        val bytes = body.toByteArray()
+        val bytes = media?.data ?: body.toByteArray()
         val size = bytes.size
         val allow = if (method == "GET") "" else "Allow: GET\r\n"
-        val headers = "HTTP/1.1 $status\r\nContent-Type: $type; charset=utf-8\r\n" +
+        val headers = "HTTP/1.1 $status\r\nContent-Type: ${if (media == null) "$type; charset=utf-8" else type}\r\n" +
             "Content-Length: $size\r\n" + allow + "Cache-Control: no-store\r\nConnection: close\r\n\r\n"
         socket.getOutputStream().apply {
             write(headers.toByteArray())
             write(bytes)
             flush()
         }
-        val route = if (path in listOf("/", DemoRoute.PLAIN.path, DemoRoute.AES.path, DemoRoute.CINEMA.path, "/missing")) path else "other"
+        if (media != null) lesson?.delivered(path)
+        val route = if (media != null || path in listOf("/", DemoRoute.PLAIN.path, DemoRoute.AES.path, DemoRoute.CINEMA.path, "/missing")) path else "other"
+        // Store only negotiation headers. Never retain query strings, cookies or credentials.
+        val requestHeaders = header.lineSequence().drop(1).takeWhile { it.isNotBlank() }
+            .filter { it.substringBefore(':').lowercase() in setOf(
+                "accept", "accept-encoding", "range", "connection", "content-length", "content-type"
+            ) }.joinToString("\n")
         report(Exchange(method, route, status, headers.trimEnd(), body, size,
-            (System.nanoTime() - started) / 1_000_000))
+            (System.nanoTime() - started) / 1_000_000, requestHeaders = requestHeaders))
     }
 
     override fun close() {

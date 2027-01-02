@@ -10,7 +10,8 @@ import kotlin.concurrent.thread
 data class Exchange(
     val method: String, val route: String, val status: String,
     val responseHeaders: String, val body: String, val size: Int,
-    val durationMs: Long, val time: Long = System.currentTimeMillis()
+    val durationMs: Long, val time: Long = System.currentTimeMillis(),
+    val requestHeaders: String = ""
 ) {
     val summary get() = status.take(3) + "  $method  $route"
 }
@@ -91,6 +92,14 @@ object CaptureSession {
                     cinemaMember = if (cinema) member else current.cinemaMember)
             }
         }
+    }
+
+    fun attachVideo(lesson: VideoLesson) {
+        server?.video = lesson
+    }
+
+    fun detachVideo(lesson: VideoLesson) {
+        server?.let { if (it.video === lesson) it.video = null }
     }
 
     fun clear() {
