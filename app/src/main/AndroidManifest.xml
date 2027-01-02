@@ -19,6 +19,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        android:networkSecurityConfig="@xml/local_video_network"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:debuggable="true"
@@ -30,6 +31,10 @@
         android:theme="@style/Theme.逆向靶场PRO"
         tools:ignore="HardcodedDebugMode"
         tools:targetApi="31">
+        <activity
+            android:name=".cinema.HlsActivity"
+            android:exported="false"
+            android:theme="@style/CinemaTheme" />
         <activity
             android:name=".cinema.CinemaActivity"
             android:exported="false"

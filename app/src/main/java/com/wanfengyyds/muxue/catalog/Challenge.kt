@@ -46,6 +46,8 @@ enum class Challenge(
         R.drawable.sticker_gem, R.color.neo_pink),
     NETWORK("抓包检测", NoPCap::class.java,
         R.drawable.sticker_wave, R.color.md_sky, RequestTarget.EXTERNAL),
+    HLS("获取完整视频", com.wanfengyyds.muxue.cinema.HlsActivity::class.java,
+        R.drawable.sticker_camera, R.color.md_sky, RequestTarget.LOCAL, DemoRoute.HLS, immersive = true),
     CINEMA("获取会员权益", CinemaActivity::class.java,
         R.drawable.sticker_crown, R.color.md_primaryContainer, RequestTarget.LOCAL, DemoRoute.CINEMA, immersive = true),
     AES_RESPONSE("AES 加密响应", AesResponseActivity::class.java,

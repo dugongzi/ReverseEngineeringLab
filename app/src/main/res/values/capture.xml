@@ -3,7 +3,7 @@
     <string name="target_local">本地</string>
     <string name="topic_guide_button">说明</string>
     <string name="capture_guide_title">抓包专题说明</string>
-    <string name="capture_guide"><b>训练关卡</b>\n外部　请求发往远程服务器，需要联网。\n本地　请求发往本机测试服务。\n\n「AES 加密响应」和实战篇「获取会员权益」使用本地服务。「抓包检测」和「会员类型」访问外部服务器。\n\n<b>专题工具</b>\n本地 HTTP 服务默认随应用启动，可在专题工具中停止或重新启动。工具不计入关卡进度。\n\n<b>内置抓包工具</b>\n启动服务后，可在「本地 HTTP 服务」和标有「本地」的训练关卡中使用。点击悬浮球查看本地服务处理的请求与响应，外部关卡的流量不会出现在这里。\n\n切换到其他页面时工具隐藏，服务继续运行。返回可查看最近 100 条记录，停止服务后记录清空。</string>
+    <string name="capture_guide"><b>训练关卡</b>\n外部　请求发往远程服务器，需要联网。\n本地　请求发往本机测试服务。\n\n「AES 加密响应」、实战篇「获取会员权益」和「获取完整视频」使用本地服务。「获取完整视频」：只让试看 6 秒？不存在的！整部看个够！点击悬浮球，从 M3U8 主索引找到媒体索引，观察试看时长与分片的关系。\n\n「抓包检测」和「会员类型」访问外部服务器。\n\n<b>专题工具</b>\n本地 HTTP 服务默认随应用启动，可在专题工具中停止或重新启动。工具不计入关卡进度。\n\n<b>内置抓包工具</b>\n启动服务后，可在「本地 HTTP 服务」和标有「本地」的训练关卡中使用。点击悬浮球查看本地服务处理的请求与响应，外部关卡的流量不会出现在这里。\n\n切换到其他页面时工具隐藏，服务继续运行。返回可查看最近 100 条记录，停止服务后记录清空。</string>
     <string name="topic_guide_close">知道了</string>
     <style name="TargetBadge">
         <item name="android:layout_width">wrap_content</item>
